@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ProjectTitle from './ProjectTitle.astro';
+import { imageByFilename } from '../lib/assets';
+import { markdownInline } from '../lib/markdown';
+import { withBase } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const cover = project.data.cover ? imageByFilename(project.data.cover) : null;
+const category = project.data.category === 'cs' ? 'CS' : 'Sound';
+const channel = String(index + 1).padStart(2, '0');
+const anchor = project.data.anchor ?? project.data.slug;
+const href = withBase(`projects/${project.data.slug}.html`);
+---
+<a class="channel-tile" id={anchor} href={href} aria-label={`Open ${project.data.title}`}>
+  <div class="channel-screen">
+    {cover ? (
+      <Image
+        src={cover}
+        alt={`${project.data.title} cover art`}
+        width={640}
+        height={360}
+        widths={[320, 640]}
+        sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 320px"
+        loading="lazy"
+      />
+    ) : (
+      <div class="channel-fallback" aria-hidden="true">
+        <span class="channel-fallback-category">{category}</span>
+        <span class="channel-fallback-title">
+          <ProjectTitle
+            title={project.data.title}
+            accent={project.data.titleAccent}
+            html={project.data.titleHtml}
+          />
+        </span>
+      </div>
+    )}
+    <span class="channel-number">CH {channel}</span>
+    <span class="channel-category">{category}</span>
+  </div>
+  <div class="channel-info">
+    <span class="channel-title">
+      <ProjectTitle
+        title={project.data.title}
+        accent={project.data.titleAccent}
+        html={project.data.titleHtml}
+      />
+    </span>
+    <span class="channel-summary" set:html={markdownInline(project.data.summary)} />
+    <span class="channel-cta">Open Channel</span>
+  </div>
+</a>

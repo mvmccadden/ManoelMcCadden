@@ -1,0 +1,33 @@
+---
+interface SkillCategory {
+  title: string;
+  details: string[];
+}
+
+interface Props {
+  title: { lead: string; accent: string };
+  categories: SkillCategory[];
+}
+
+const { title, categories } = Astro.props;
+---
+<div class="column2">
+  <h2 class="infoNames">{title.lead} <span>{title.accent}</span></h2>
+  <div class="infoDetails">
+    <ul>
+      {categories.map((category) => (
+        <li>
+          <span class="spanTitle">{category.title}</span><br />
+          <span class="spanDetails">
+            {category.details.map((line, index) => (
+              <Fragment>
+                {index > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Manoel",
+    "titles": ["Audio", "Technical"],
+    "descriptions": ["Programmer", "Sound Designer"]
+  },
+  "about": {
+    "title": { "lead": "About", "accent": "Me" },
+    "paragraphs": [
+      "Hello, I'm **Manoel V. McCadden.**",
+      "I am an **Audio Programmer** and **Technical Sound Designer** passionate about bridging the gap between audio and technology through my musical and technical backgrounds.",
+      "I am currently a <span><b>Junior</b></span> at <span><b>DigiPen Institute of Technology</b></span>, pursuing my <span><b>B.S. in Computer Science and Digital Audio</b></span>. In my time at DigiPen I have worked on and completed three game titles as the team's Audio Programmer, where I utilized C and C++ to build custom systems, engines, and tools.",
+      "Currently working on a fourth game title as the team's Technical Sound Designer, through which I develop custom systems and integration methods and create unique audio assets for cinematics to assist with the team's evolving needs.",
+      "Beyond my programming work, you can find me playing my Bari Sax with the DigiPen Jazz Dragons and DigiPen Big Band, providing live sound support for events, or working in the campus recording studio.",
+      "Check out my **projects and game titles below**, or contact me via email or LinkedIn!"
+    ]
+  },
+  "skillsTitle": { "lead": "My", "accent": "Skills" }
+}

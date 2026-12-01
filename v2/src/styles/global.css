@@ -1,0 +1,1311 @@
+/*
+COLORS
+    PURPLE: #a438c1
+    GOLD:   #e1bb59
+*/
+
+/*
+    Sets the defailt values for the website
+*/
+*
+{
+    margin: 0;
+    padding: 0;
+    font-family: 'Amaranth', sans-serif;
+    box-sizing: border-box;
+}
+
+/*
+    Sets default text and background colors
+*/
+body
+{
+    background: #231e25;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img
+{
+    max-width: 100%;
+}
+
+iframe
+{
+    border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible
+{
+    outline: 3px solid #e1bb59;
+    outline-offset: 3px;
+}
+
+.skip-link
+{
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    padding: 10px 16px;
+    color: #231e25;
+    background: #e1bb59;
+    border-radius: 4px;
+    transform: translateY(-200%);
+    transition: transform 0.2s;
+}
+
+.skip-link:focus
+{
+    transform: translateY(0);
+}
+
+/*
+    Creates a section to store a background image
+    which will serve as a visual introduction
+*/
+#header
+{
+    width: 100vw;
+    min-height: 100vh;
+    background-image: var(--hero-desktop);
+    background-size: cover;
+    background-position: center;
+}
+#headerNoImg
+{
+    width: 100vw;
+    height: 20vh;
+}
+
+/* Handles the changing text transition styling */
+#changingTitle
+{
+    display: inline-block;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+#changingText span
+{
+    display: inline-block;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+/*
+    Sets the nav bar properties dividing the space
+    between the logo and the nav selections using flex-wrap
+*/
+nav
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #322936;
+    height: 115px;
+    /*Set to z layer so high to ensure nothing is shown above it*/
+    z-index: 100;
+}
+/*
+    The logo in the top right
+*/
+#logo
+{
+    width: 115px;
+}
+/*
+    Disable menu button for non mobile or small screens
+*/
+#menuButton
+{
+    display: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+#menuButton img
+{
+    display: block;
+    width: 75px;
+}
+#menuButton .menu-close
+{
+    display: none;
+}
+#menuButton[aria-expanded="true"] .menu-open
+{
+    display: none;
+}
+#menuButton[aria-expanded="true"] .menu-close
+{
+    display: block;
+}
+/*
+    The nav selections as a whole group
+*/
+nav ul
+{
+    padding-right: 5%;
+    display: flex;
+}
+/*
+    The actual nav selections forming them into a block
+    from left to right
+*/
+nav ul li
+{
+    display: inline-block;
+    list-style: none;
+    justify-content: center;
+    margin: 10px 20px;
+}
+/*
+    The text and linking aspect of the nav selections
+*/
+nav ul li a
+{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+/*
+    The purple-gold hover effect of the nav bar selections by
+    chaning color and width scale over a .375s transition
+*/
+nav ul li a::after
+{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #a438c1;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.375s;
+}
+nav ul li a:hover::after
+{
+    width: 100%;
+    background: #e1bb59;
+}
+
+/*
+    Handles the header text special properties
+*/
+.header-text
+{
+    padding-top: 30vh;
+    font-size: 40px;
+}
+.header-text h1
+{
+    margin-top: 5%;
+    font-size: 60px;
+}
+.hero-name
+{
+    color: #e1bb59;
+}
+.hero-role
+{
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/*
+    General, row, and column details
+
+    TODO: Fix Intro getting messed up with height resizing
+*/
+
+.general
+{
+    padding: 0 6%;
+}
+.general span
+{
+    color: #e1bb59;
+}
+.general hr
+{
+  margin: 5% 0;
+}
+.row
+{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.rowCenter
+{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.row p
+{
+    padding: 5% 5%;
+    text-align: left;
+    font-size: 20px;
+}
+.brief
+{
+    padding: 5% 5%;
+    text-align: left;
+    font-size: 20px;
+}
+.brief p
+{
+    text-align: center;
+}
+.column1
+{
+    flex-basis: 60%;
+}
+.column2
+{
+    flex-basis: 35%;
+}
+.columnCenter
+{
+    flex-basis: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.columnEven
+{
+    flex-basis: 50%;
+}
+.columnEven p
+{
+    padding: 5% 5%;
+    text-align: center;
+    font-size: 60px;
+    font-weight: 600;
+}
+
+
+/*
+    About Section 
+*/
+
+#about
+{
+    padding: 40px 0;
+    color: #fff;
+}
+.centerTitle
+{
+    font-size: 60px;
+    font-weight: 600;
+    text-align: center;
+}
+.centerTitle span
+{
+    color: #a438c1;
+}    
+
+/*
+    Skills/Education/Experince Section
+*/
+.infoNames
+{
+    text-align: center;
+    padding: 0 0 5% 0;
+    position: relative;
+    font-size: 60px;
+    font-weight: 600;
+}
+.infoNames span
+{
+    color: #a438c1;
+}
+.infoDetails ul li
+{
+    list-style: none;
+    padding: 2% 5%;
+    font-size: 20px;
+    text-align: left;
+}
+.infoDetails ul li .spanTitle
+{
+    font-size: 22px;
+    font-weight: 600;
+}
+.infoDetails ul li .spanDetails
+{
+    color: #fff;
+}
+
+/*
+*/
+.sectionTitle
+{
+    font-size: 60px;
+    font-weight: 600;
+}
+.sectionTitle span
+{
+    color: #a438c1;
+}
+
+.contentTitles
+{
+    margin: 15px 10px;
+    font-size: 40px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 
+    Programming Portfolio
+*/
+
+.codeButtons
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0% 5%;
+}
+.code-disclosure
+{
+    width: 50%;
+    margin: 1%;
+}
+.codeButtons summary
+{
+    display: block;
+    width: 100%;
+    padding: 14px 10%;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid #231e25;
+    border-radius: 6px;
+    background-color: #a438c1;
+    transition: 0.25s;
+}
+.codeButtons summary::-webkit-details-marker
+{
+    display: none;
+}
+.codeButtons summary:hover,
+.code-disclosure[open] summary
+{
+    color: #231e25;
+    background-color: #e1bb59;
+}
+.code-disclosure .astro-code
+{
+    max-height: 750px;
+    max-width: 100%;
+    overflow: auto;
+    margin-top: 10px;
+    padding: 1rem;
+    border: 1px solid #3f3941;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.project-detail
+{
+    scroll-margin-top: 130px;
+}
+.project-body
+{
+    padding: 5% 5%;
+    font-size: 20px;
+    text-align: left;
+}
+.project-body p
+{
+    padding: 0;
+    margin-bottom: 1.25rem;
+}
+.project-body h2
+{
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.project-body ul
+{
+    margin: 0 0 1.25rem 1.5rem;
+}
+.project-body li
+{
+    margin-bottom: 0.35rem;
+}
+.project-body ul ul
+{
+    margin-top: 0.35rem;
+}
+
+/*
+    Music Portfolio
+*/
+
+
+/*
+    Contact
+*/
+
+/* Contact section paddings and size */
+#contact
+{
+    padding: 5% 0;
+}
+/* Align contact left (column 2) to the bottom center */
+.centerItems {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+.contactInfo
+{
+    display: flex;
+    flex-direction: column;
+    padding: 25px 0;
+    font-size: 25px;
+}
+.mainContact
+{
+    display: flex;
+    flex-direction: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+/* Handle hovering for email and phone icons */
+.mainContact p,
+.mainContact a
+{
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.25s;
+}
+.mainContact a:hover
+{
+    color: #e1bb59;
+}
+.mainContact img
+{
+    filter: 
+        invert(30%) 
+        sepia(61%) 
+        saturate(2227%) 
+        hue-rotate(267deg) 
+        brightness(85%) 
+        contrast(92%);
+    transform: translate(0%, 8%);
+    transition: 0.3s;
+}
+.mainContact:hover img
+{
+    filter: 
+        invert(71%) 
+        sepia(94%) 
+        saturate(269%) 
+        hue-rotate(357deg) 
+        brightness(92%) 
+        contrast(91%);
+    transform: translate(0%, -12%)
+}
+/* Icon settings with margins and colors */
+.emailIcon
+{
+    width: 40px;
+}
+/* Social icon colors/size/padding */
+.socials a
+{
+    padding-top: 25px;
+    filter: 
+        invert(30%) 
+        sepia(61%) 
+        saturate(2227%) 
+        hue-rotate(267deg) 
+        brightness(85%) 
+        contrast(92%);
+    display: inline-block;
+    transition: 0.25s;
+}
+.socials a:hover
+{
+    filter: 
+        invert(71%) 
+        sepia(94%) 
+        saturate(269%) 
+        hue-rotate(357deg) 
+        brightness(92%) 
+        contrast(91%);
+    transform: translateY(-5px);
+}
+.socials a img
+{
+    width: 40px;
+}
+.github
+{
+    margin-left: 65px;
+}
+.linkedin
+{
+    margin-left: 65px;
+}
+
+/*
+    Button functionality
+*/
+.button
+{
+    display: block;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    width: fit-content;
+    color: #fff;
+    padding: 14px 50px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    line-height: 22px;
+    border: 1px solid #231e25;
+    border-radius: 6px;
+    background-color: #a438c1;
+    height: 51px;
+    transition: 0.25s;
+}
+.button:hover
+{
+    background-color: #e1bb59;
+}
+/*
+ *  Link Buttons
+ */
+button
+{
+    display: block;
+    font-size: 18px;
+    cursor: pointer;  
+    border: 1px solid #231e25;
+    border-radius: 6px;
+    color: #fff;
+    padding: 14px 10%;
+    background-color: #a438c1;
+    transition: 0.25s;
+}
+.linkButton
+{
+    display: block;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    margin: 2% 5% 0% 5%;
+    width: 560px;
+    color: #fff;
+    padding: 14px 50px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    line-height: 22px;
+    border: 1px solid #231e25;
+    border-radius: 6px;
+    background-color: #a438c1;
+    height: 51px;
+    transition: 0.25s;
+}
+.linkButton:hover
+{
+    background-color: #e1bb59;
+}
+/*
+ *  Normal buttons
+ */
+.button2
+{
+    width: fit-content;
+    margin: 15px 15px;
+}
+.button3
+{
+    width: 50%;
+    margin: 1%;
+}
+button:hover
+{
+    background-color: #e1bb59;  
+}
+
+/* 
+    Contact form 
+*/
+.content-right form
+{
+    width: 100%;
+}
+form input, form textarea
+{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #3f3941;
+    padding: 15px;
+    margin: 15px;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+    resize: none;
+}
+
+#msg
+{
+    margin: 15px;
+    font-size: 18px;
+}
+
+
+/*
+    Copyright info
+*/
+.copyright
+{
+    width: 100vw;
+    text-align: center;
+    padding: 30px 0;
+    background: #3f3941;
+    font-size: 20px;
+    font-weight: 300;
+    margin-top: 20px;
+}
+
+iframe
+{
+  margin: 0 5%;
+}
+.exampleImages
+{
+  width: 560px;
+  height: auto;
+  margin: 0 5%;
+}
+
+
+/*
+    CSS for small screens --> ANYTHING BELOW 850px WIDTH
+*/
+
+/* 
+    TODO: Add menu button
+    TODO: Adjust picture for smaller screens
+    TODO: Adjust socials (yt, git, linkedin) spacing on mobile
+
+    TODO: IPad Air
+    TODO: IPhone 12
+    TODO: IPhone SE
+
+    TODO: ADD APPROPRIATE CONTENT
+*/
+
+
+
+/*
+    Handles media settings for below 1600px
+*/
+@media (max-width: 1599px)
+{
+    /* Adjust the widht of the vide ot middle screens */
+    iframe
+    {
+        width: 95%;
+    }
+    .exampleImages
+    {
+        width: 95%
+    }
+    .linkButton
+    {
+        width: 95%;
+    }
+    /* Adjust contact text size at middle screens */
+}
+
+/*
+    Handles media settings for below 1000px screens
+*/
+@media (max-width: 1300px) 
+{
+    #header
+    {
+        background-image: var(--hero-portrait);
+    }
+    /* Turn on the text in the nav bar */
+    .enableNav nav ul li a
+    {
+        display: block;
+    }
+    /* Hover effects for navbar */
+    .enableNavBk nav
+    {
+        align-content: flex-start;
+        border: 1px solid #e1bb59;
+        height: 100%;
+        z-index: 100; 
+    }
+    /* turn off display for logo and menu */
+    .disableDisplay
+    {
+        display: none;
+    }
+    /* Enable menu button on smaller screens */
+    #menuButton
+    {
+        display: block;
+        cursor: pointer;
+        position: absolute;
+        top: 20px;
+        right: 5%;
+    }
+    /* adjust the nav bar into a column flex */
+    nav
+    {
+        display: flex;
+        background: #322936;
+        height: 115px;
+        transition: 0.1s;
+    }
+    nav ul
+    {
+        flex-direction: column;
+        width: 100%;
+    }
+    nav ul li
+    {
+      margin: 5%;
+    }
+    nav ul li a
+    {
+        display: none;
+        font-size: 40px;
+        color: #ffffff;
+    }
+
+    /* hand ing everything into a single row */
+    .row 
+    {
+        display: block; 
+    }
+    .column1
+    {
+        flex-basis: 100%;
+    }
+    .column2 
+    {
+        flex-basis: 100%;
+    }
+    .columnEven
+    {
+        flex-basis: 100%;
+    }
+    .columnEven a
+    {
+      margin: 1%;
+    }
+    /* handles skills */
+
+    .mainContact p 
+    {
+        font-size: 20px;
+    }
+    /* handles button font size */
+    /* handles button spacing for cv download */
+    .button
+    {
+        margin-bottom: 5%;
+    }
+    .button2
+    {
+        margin: 15px 0;
+    }
+    .button3
+    {
+        width: 100%;
+    }
+    .code-disclosure
+    {
+        width: 100%;
+    }
+    .linkButton
+    {
+        width: 90%;
+    }
+
+    /* handles video placement */
+    iframe
+    {
+        width: 90%;
+        height: 100%;
+        aspect-ratio: 2/1;
+        margin: 0% 5%;
+    }
+    .exampleImages
+    {
+        width: 90%;
+        height: auto;
+        margin: 0% 5%;
+    }
+
+    .copyright
+    {
+        width: 100vw;
+    }
+}
+
+@media (max-width: 600px)
+{
+    #contact
+    {
+      margin: 10% 0;
+    }
+    .header-text h1,
+    .hero-role
+    {
+        font-size: 50px;
+    }
+}
+
+/*
+    Temporary migration placeholders
+*/
+.placeholder
+{
+    padding: 5% 6%;
+    text-align: center;
+}
+.placeholder p
+{
+    max-width: 720px;
+    margin: 20px auto;
+    font-size: 20px;
+}
+.placeholder .button
+{
+    display: inline-block;
+}
+
+/*
+    Respect users who prefer reduced motion
+*/
+@media (prefers-reduced-motion: reduce)
+{
+    *,
+    *::before,
+    *::after
+    {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*
+    Wii-style channel grid
+*/
+.channel-section
+{
+    padding: 3% 0;
+}
+.channel-heading
+{
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.channel-eyebrow
+{
+    margin-bottom: 0.5rem;
+    color: #e1bb59;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.channel-description
+{
+    max-width: 720px;
+    margin: 0.75rem auto 0;
+    color: #cbbfd0;
+    font-size: 1.05rem;
+}
+.channel-grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 22px;
+    border: 1px solid #4b3f54;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 50% 0%, #3a2f45 0%, #1b1720 62%),
+        #1b1720;
+    box-shadow:
+        inset 0 0 50px rgba(0, 0, 0, 0.55),
+        0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.channel-tile
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    color: #231e25;
+    text-decoration: none;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #faf7fc 0%, #ded5e7 100%);
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 #ffffff,
+        inset 0 -2px 0 rgba(35, 30, 37, 0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
+    scroll-margin-top: 130px;
+}
+.channel-tile:hover
+{
+    transform: translateY(-6px) scale(1.015);
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.48),
+        0 0 0 2px #e1bb59,
+        0 0 28px rgba(225, 187, 89, 0.24);
+}
+.channel-tile:target
+{
+    outline: 3px solid #e1bb59;
+    outline-offset: 4px;
+}
+.channel-screen
+{
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #1b1720;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+.channel-screen img
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.channel-screen::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08) 0,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    mix-blend-mode: multiply;
+}
+.channel-number,
+.channel-category
+{
+    position: absolute;
+    top: 10px;
+    z-index: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: #ffffff;
+    background: rgba(27, 23, 32, 0.82);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+}
+.channel-number
+{
+    left: 10px;
+}
+.channel-category
+{
+    right: 10px;
+    color: #e1bb59;
+}
+.channel-fallback
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(164, 56, 193, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(225, 187, 89, 0.55) 0%, transparent 38%),
+        linear-gradient(135deg, #2c1f35 0%, #151118 100%);
+}
+.channel-fallback-category
+{
+    color: #e1bb59;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.channel-fallback-title
+{
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1;
+}
+.channel-tile .channel-fallback-title span
+{
+    color: #e1bb59;
+}
+.channel-info
+{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px 4px 4px;
+}
+.channel-title
+{
+    color: #231e25;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+.channel-tile .channel-title span
+{
+    color: #a438c1;
+}
+.channel-summary
+{
+    display: -webkit-box;
+    overflow: hidden;
+    color: #5a4f60;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.channel-tile .channel-summary span,
+.channel-tile .channel-summary b
+{
+    color: inherit;
+}
+.channel-cta
+{
+    margin-top: auto;
+    color: #a438c1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+/* Keep the light channel tiles readable despite the global gold span rule */
+.channel-tile .channel-title
+{
+    color: #231e25;
+}
+.channel-tile .channel-summary
+{
+    color: #5a4f60;
+}
+.channel-tile .channel-cta
+{
+    color: #a438c1;
+}
+.channel-tile .channel-number
+{
+    color: #ffffff;
+}
+.channel-tile .channel-category
+{
+    color: #e1bb59;
+}
+.channel-tile .channel-fallback-category
+{
+    color: #e1bb59;
+}
+.channel-tile .channel-fallback-title
+{
+    color: #ffffff;
+}
+.channel-empty
+{
+    padding: 40px;
+    color: #cbbfd0;
+    text-align: center;
+    border: 1px dashed #4b3f54;
+    border-radius: 16px;
+}
+
+/*
+    Project detail pages
+*/
+.project-page
+{
+    padding: 2% 0 5%;
+    scroll-margin-top: 130px;
+}
+.back-link
+{
+    display: inline-block;
+    margin: 1rem 0 2rem;
+    color: #e1bb59;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.back-link:hover
+{
+    text-decoration: underline;
+}
+.project-page-header
+{
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.project-kicker
+{
+    color: #a438c1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.tag-list
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 1rem;
+    list-style: none;
+}
+.tag-list li
+{
+    padding: 5px 10px;
+    color: #cbbfd0;
+    font-size: 0.8rem;
+    border: 1px solid #4b3f54;
+    border-radius: 999px;
+}
+.project-pager
+{
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #3f3941;
+}
+.project-pager a
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 220px;
+    padding: 14px 18px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #4b3f54;
+    border-radius: 10px;
+    background: #2c252f;
+    transition: border-color 0.2s, color 0.2s;
+}
+.project-pager a:hover
+{
+    color: #e1bb59;
+    border-color: #e1bb59;
+}
+.project-pager a span
+{
+    color: #a438c1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.project-pager a strong
+{
+    font-size: 1.1rem;
+}
+.project-pager > div:last-child
+{
+    text-align: right;
+}
+.project-pager > div:last-child a
+{
+    align-items: flex-end;
+}
+
+@media (max-width: 700px)
+{
+    .channel-grid
+    {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 14px;
+        border-radius: 18px;
+    }
+    .channel-tile
+    {
+        padding: 10px;
+    }
+    .project-pager
+    {
+        flex-direction: column;
+    }
+    .project-pager a
+    {
+        min-width: 0;
+    }
+    .project-pager > div:last-child
+    {
+        text-align: left;
+    }
+    .project-pager > div:last-child a
+    {
+        align-items: flex-start;
+    }
+}
+
+/* Keep detail-page media and buttons inside their column */
+.column2 iframe,
+.column2 .exampleImages
+{
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+.column2 iframe
+{
+    aspect-ratio: 16 / 9;
+}
+.column2 .linkButton
+{
+    width: 100%;
+    margin: 2% 0 0;
+}

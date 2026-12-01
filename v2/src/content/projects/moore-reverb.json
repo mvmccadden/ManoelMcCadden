@@ -1,0 +1,36 @@
+{
+  "slug": "moore-reverb",
+  "anchor": "MOORE_REVERB",
+  "title": "JUCE Moore Reverb",
+  "titleAccent": "JUCE",
+  "category": "cs",
+  "featured": false,
+  "order": 3,
+  "summary": "A JUCE application built for testing, visualizing, and applying Moore Reverb to user files.",
+  "body": "A JUCE application built for testing, visualizing, and applying Moore Reverb to user files.\n\n## Key features\n- .wav file I/O\n- Moore Reverb DSP\n- Impulse Response Graph\n- Real-Time Parameter Control",
+  "role": "Programmer",
+  "media": {
+    "type": "youtube",
+    "src": "-WL5hCiczxE",
+    "title": "JUCE Moore Reverb demonstration"
+  },
+  "links": [
+    {
+      "label": "Check out the application for yourself!",
+      "href": "https://github.com/mvmccadden/juce_reverbproject"
+    }
+  ],
+  "code": [
+    {
+      "label": "Moore Reverb Filtering",
+      "file": "reverb_moorefilter.cpp",
+      "lang": "cpp"
+    }
+  ],
+  "tags": [
+    "audio",
+    "dsp",
+    "juce"
+  ],
+  "cover": "cover-moore-reverb.jpg"
+}

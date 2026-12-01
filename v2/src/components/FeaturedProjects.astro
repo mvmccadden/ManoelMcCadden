@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectGrid from './ProjectGrid.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+<ProjectGrid
+  projects={projects}
+  id="currentProjects"
+  eyebrow="Featured Channels"
+  title="Featured Projects"
+  accent="Featured"
+  description="Highlighted projects pulled from the CS and Sound portfolios."
+/>

@@ -1,0 +1,9 @@
+---
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+if (!site) throw new Error('Missing site content');
+---
+<footer class="copyright">
+  <p>{site.data.copyright}</p>
+</footer>

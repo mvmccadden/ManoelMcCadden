@@ -1,0 +1,37 @@
+{
+  "slug": "arms",
+  "anchor": "ARMS",
+  "title": "ARMS",
+  "titleAccent": "ARM",
+  "category": "cs",
+  "featured": true,
+  "order": 2,
+  "summary": "A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound due to different materials, and microphone/speaker settings. Check it out on Github!",
+  "body": "A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound due to different materials, and microphone/speaker settings. Check it out on Github!\n\n## Key features\n- .wav file I/O for digitally processing samples to simulate them within given rooms\n- Physical ray modeled reverberance\n- Schroeder (Sabine Formula) modeled reverberance\n- Built using SFML to visualize rooms and their physically modeled rays\n\n## Custom scripting system\n- Custom material creation\n- Custom room generation\n- Customizable microphone settings\n- Customizable speaker settings",
+  "role": "Programmer",
+  "media": {
+    "type": "image",
+    "src": "ARMS_Example.png",
+    "alt": "ARMS acoustic room simulation visualization"
+  },
+  "links": [
+    {
+      "label": "Check it out on Github!",
+      "href": "https://github.com/mvmccadden/ARMS/"
+    }
+  ],
+  "code": [
+    {
+      "label": "ARMS Scene-Based DSP",
+      "file": "arms_filterapply.cpp",
+      "lang": "cpp"
+    }
+  ],
+  "tags": [
+    "audio",
+    "dsp",
+    "simulation",
+    "sfml"
+  ],
+  "cover": "ARMS_Example.png"
+}

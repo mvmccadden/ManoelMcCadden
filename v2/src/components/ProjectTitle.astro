@@ -1,0 +1,13 @@
+---
+import { titleParts } from '../lib/title';
+
+interface Props {
+  title: string;
+  accent?: string;
+  html?: string;
+}
+
+const { title, accent, html } = Astro.props;
+const parts = titleParts(title, accent);
+---
+{html ? <Fragment set:html={html} /> : <>{parts.before}{parts.accent && <span>{parts.accent}</span>}{parts.after}</>}

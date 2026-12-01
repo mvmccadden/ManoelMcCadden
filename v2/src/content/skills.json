@@ -1,0 +1,48 @@
+{
+  "categories": [
+    {
+      "title": "Programming Languages:",
+      "details": [
+        "C/C++, Python",
+        "[Familiar with: Assembly, GLSL, R, C#, Java, Lua]"
+      ]
+    },
+    {
+      "title": "CS Topics:",
+      "details": [
+        "DSP, Real-Time Interactive Sound Synthesis, Computational Acoustics, Memory Management, Multithreading, Data Structures, Algorithms, Operating Systems, Computer Architecture"
+      ]
+    },
+    {
+      "title": "Libraries & APIs:",
+      "details": [
+        "OpenGL, GLFW, GLM, Dear ImGui, JSON for Modern C++",
+        "[Familiar with: Vulkan]"
+      ]
+    },
+    {
+      "title": "Development Tools:",
+      "details": [
+        "Perforce, Git, Doxygen, Make, Visual Studio, NeoVim"
+      ]
+    },
+    {
+      "title": "Development Practices:",
+      "details": [
+        "Code Reviews, Unit Testing, Debugging, Profiling, Code Documentation, Technical Writing"
+      ]
+    },
+    {
+      "title": "Game & Audio Software",
+      "details": [
+        "Wwise, FMOD, Unreal Engine 5, C++ Custom Engine, Art & Audio Pipeline Development"
+      ]
+    },
+    {
+      "title": "Audio Engineering:",
+      "details": [
+        "Mixing, Vocal and Instrument Recording, Live Event & Studio Setup/Teardown, FL Studio, Ableton, Reaper"
+      ]
+    }
+  ]
+}

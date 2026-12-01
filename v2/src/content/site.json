@@ -1,0 +1,43 @@
+{
+  "name": "Manoel V. McCadden",
+  "title": "Manoel V. McCadden's Portfolio",
+  "description": "Hi, I'm Manoel V. McCadden, and welcome to my portfolio website! Check out my CS and sound projects, learn more about me, and get my contact info.",
+  "email": "manoelvmccadden@gmail.com",
+  "resume": "other/ManoelVMcCadden_Resume.pdf",
+  "copyright": "Manoel McCadden © 2025 - 2026",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "CS Portfolio",
+      "href": "cs.html"
+    },
+    {
+      "label": "Sound Portfolio",
+      "href": "music.html"
+    },
+    {
+      "label": "Contact",
+      "href": "index.html#contact"
+    }
+  ],
+  "socials": [
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@MVImpire",
+      "icon": "youtube"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/mvmccadden",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/manoel-victor-mccadden-528684241/",
+      "icon": "linkedin"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectTile from './ProjectTile.astro';
+import ProjectTitle from './ProjectTitle.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  title: string;
+  accent?: string;
+  eyebrow?: string;
+  description?: string;
+  id?: string;
+  asPage?: boolean;
+}
+
+const {
+  projects,
+  title,
+  accent,
+  eyebrow,
+  description,
+  id,
+  asPage = false,
+} = Astro.props;
+
+const Heading = asPage ? 'h1' : 'h2';
+const headingId = id ? `${id}-title` : undefined;
+---
+<section id={id} class="channel-section" aria-labelledby={headingId}>
+  <div class="general">
+    <header class="channel-heading">
+      {eyebrow && <p class="channel-eyebrow">{eyebrow}</p>}
+      <Heading id={headingId} class="centerTitle">
+        <ProjectTitle title={title} accent={accent} />
+      </Heading>
+      {description && <p class="channel-description">{description}</p>}
+    </header>
+
+    {projects.length > 0 ? (
+      <div class="channel-grid">
+        {projects.map((project, index) => (
+          <ProjectTile project={project} index={index} />
+        ))}
+      </div>
+    ) : (
+      <p class="channel-empty">No projects have been added to this channel yet.</p>
+    )}
+  </div>
+</section>

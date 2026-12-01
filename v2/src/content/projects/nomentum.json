@@ -1,0 +1,25 @@
+{
+  "slug": "nomentum",
+  "anchor": "NOMENTUM",
+  "title": "Nomentum",
+  "titleAccent": "ntum",
+  "category": "cs",
+  "featured": false,
+  "order": 7,
+  "summary": "A 2D momentum-based platformer built in C on a three-person team using DigiPen's C Processing framework.",
+  "body": "A 2D momentum-based platformer built in C on a three-person team between October - December 2023 using DigiPen's own C Processing framework.\n\n## Contributions include\n- Tile-based level builder\n- Physics and collision system to handle complex platforming mechanics\n- Debug drawing for all interactable objects\n- Environmental interactions such as doors, levers, spikes, slimes, and level clear flags\n- A timer system for keeping track of the length of each session to encourage replayability\n- Final boss level map, gameplay, and boss behavior\n- SFX and music design and implementation",
+  "role": "Programmer",
+  "media": {
+    "type": "youtube",
+    "src": "5E86R-bN-SQ",
+    "title": "Nomentum gameplay"
+  },
+  "links": [],
+  "code": [],
+  "tags": [
+    "gameplay",
+    "platformer",
+    "c"
+  ],
+  "cover": "cover-nomentum.jpg"
+}

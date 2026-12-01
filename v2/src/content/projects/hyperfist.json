@@ -1,0 +1,25 @@
+{
+  "slug": "hyperfist",
+  "anchor": "HYPERFIST",
+  "title": "Hyperfist",
+  "titleAccent": "Hyper",
+  "category": "cs",
+  "featured": true,
+  "order": 1,
+  "summary": "I am the <span><b>Technical Sound Designer</b></span> on Hyperfist. A fast-paced, first-person, melee combat game all about delivering the most radical punch ever. Try out the <span><b>Demo on Steam!</b></span>",
+  "body": "Hyperfist is a fast-paced, first-person, melee combat game all about delivering the most radical punch ever. After the deed to planet Earth was acquired by the robotic Khi Corporation in order to terraform the whole world into a huge planetary parking lot, you, Earth's local punk, decide to fight back against the capitalist corpo robots, so that you can punch them in their stupid robot faces. Try out the <span><b>Demo on Steam!</b></span>\n\nAs the <span><b>Technical Sound Designer</b></span> on Hyperfist, I primarily work on audio implementation, real-time interactive system development, audio feedback systems, and gameplay programming support.\n\n## Contributions include\n- Beat-based hitstop synchronization\n- Rhythmic environmental behaviors\n- Per-level dynamic ambience system\n- Environmental triggers for player-induced sounds\n- Custom time-dilation system for enhanced player experience\n- Cinematic sound design for cutscenes",
+  "role": "Technical Sound Designer",
+  "media": {
+    "type": "iframe",
+    "src": "https://drive.google.com/file/d/1PHKFr82dAOfwwTgvAhDKl1mSONgCKyJC/preview",
+    "title": "Hyperfist demo"
+  },
+  "links": [
+    {
+      "label": "Try the Demo on Steam!",
+      "href": "https://store.steampowered.com/app/4474720/HYPERFIST_Demo/"
+    }
+  ],
+  "code": [],
+  "tags": ["audio", "gameplay", "unreal"]
+}

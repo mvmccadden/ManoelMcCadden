@@ -1,0 +1,556 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { getCollection, getEntry } from 'astro:content';
+import { withBase } from '../lib/url';
+
+const contentRoot = path.resolve('src/content');
+const assetRoot = path.resolve('src/assets/images');
+const codeRoot = path.resolve('src/content/code');
+const publicRoot = path.resolve('public');
+
+async function walk(dir: string): Promise<string[]> {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const nested = await Promise.all(
+    entries.map(async (entry) => {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) return walk(fullPath);
+      return [fullPath];
+    })
+  );
+  return nested.flat();
+}
+
+const site = await getEntry('site', 'site');
+const projects = await getCollection('projects');
+
+const files = (await walk(contentRoot))
+  .filter((file) => /\.(json|md)$/.test(file))
+  .sort();
+
+const inventory = await Promise.all(
+  files.map(async (file) => {
+    const stats = await fs.stat(file);
+    let valid = true;
+    let error = '';
+
+    if (file.endsWith('.json')) {
+      try {
+        JSON.parse(await fs.readFile(file, 'utf8'));
+      } catch (caught) {
+        valid = false;
+        error = caught instanceof Error ? caught.message : String(caught);
+      }
+    }
+
+    return {
+      relative: path.relative(contentRoot, file),
+      absolute: file,
+      size: stats.size,
+      modified: stats.mtime.toISOString().slice(0, 16).replace('T', ' '),
+      valid,
+      error,
+    };
+  })
+);
+
+const issues: string[] = [];
+
+for (const project of projects) {
+  if (!project.data.summary) {
+    issues.push(`${project.data.slug}: missing summary`);
+  }
+
+  if (project.data.cover) {
+    try {
+      await fs.access(path.join(assetRoot, project.data.cover));
+    } catch {
+      issues.push(`${project.data.slug}: missing cover ${project.data.cover}`);
+    }
+  }
+
+  const media = project.data.media;
+  if (media) {
+    if (media.type === 'image') {
+      try {
+        await fs.access(path.join(assetRoot, media.src));
+      } catch {
+        issues.push(`${project.data.slug}: missing image ${media.src}`);
+      }
+      if (!media.alt) {
+        issues.push(`${project.data.slug}: image is missing alt text`);
+      }
+    } else if (!media.title) {
+      issues.push(`${project.data.slug}: embed is missing a title`);
+    }
+  }
+
+  for (const code of project.data.code) {
+    try {
+      await fs.access(path.join(codeRoot, code.file));
+    } catch {
+      issues.push(`${project.data.slug}: missing code file ${code.file}`);
+    }
+  }
+}
+
+if (site) {
+  try {
+    await fs.access(path.join(publicRoot, site.data.resume));
+  } catch {
+    issues.push(`site: missing resume ${site.data.resume}`);
+  }
+}
+
+const health = [
+  {
+    label: 'Content files',
+    status: inventory.every((file) => file.valid) ? 'ok' : 'error',
+    detail: `${inventory.length} files checked`,
+  },
+  {
+    label: 'Projects',
+    status: projects.length > 0 ? 'ok' : 'warn',
+    detail: `${projects.length} loaded, ${projects.filter((project) => project.data.featured).length} featured`,
+  },
+  {
+    label: 'Media, covers, code, and resume references',
+    status: issues.length === 0 ? 'ok' : 'warn',
+    detail: issues.length === 0 ? 'All references resolve' : `${issues.length} issue(s)`,
+  },
+];
+
+const pages = [
+  { label: 'Home', href: withBase('index.html'), note: 'Astro version' },
+  { label: 'CS Portfolio', href: withBase('cs.html'), note: 'Channel grid' },
+  { label: 'Sound Portfolio', href: withBase('music.html'), note: 'Channel grid' },
+  { label: '404', href: withBase('404.html'), note: 'Astro fallback page' },
+];
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Content Studio | Local Development</title>
+    <style is:global>
+      :root {
+        color-scheme: dark;
+        --bg: #171319;
+        --panel: #231e25;
+        --panel-2: #2c252f;
+        --border: #443b48;
+        --text: #f6f1f7;
+        --muted: #b9adb9;
+        --purple: #a438c1;
+        --gold: #e1bb59;
+        --ok: #69d39b;
+        --warn: #e1bb59;
+        --error: #ff7a7a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: var(--gold);
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .shell {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--purple);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        max-width: 760px;
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .panel h2 {
+        margin: 0 0 14px;
+        font-size: 1.1rem;
+      }
+
+      .panel p {
+        color: var(--muted);
+      }
+
+      .status {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .status:last-child {
+        border-bottom: 0;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        margin-top: 6px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+      }
+
+      .dot.ok {
+        background: var(--ok);
+      }
+
+      .dot.warn {
+        background: var(--warn);
+      }
+
+      .dot.error {
+        background: var(--error);
+      }
+
+      .status strong {
+        display: block;
+      }
+
+      .status span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .links a,
+      .copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--panel-2);
+        color: var(--text);
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .links a:hover,
+      .copy:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .page-link {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+      }
+
+      .page-link:last-child {
+        border-bottom: 0;
+      }
+
+      .page-link small {
+        color: var(--muted);
+      }
+
+      .issues {
+        margin: 12px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .issues li {
+        margin-bottom: 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+        font-size: 0.9rem;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      code {
+        padding: 2px 5px;
+        border-radius: 4px;
+        background: var(--panel-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.85em;
+        overflow-wrap: anywhere;
+      }
+
+      .file-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .file-actions a,
+      .file-actions button {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+      }
+
+      .valid {
+        color: var(--ok);
+      }
+
+      .invalid {
+        color: var(--error);
+      }
+
+      .note {
+        margin-top: 24px;
+        padding: 14px 16px;
+        border-left: 3px solid var(--purple);
+        background: var(--panel);
+        color: var(--muted);
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 18px;
+        }
+
+        .table-wrap {
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Local development only</p>
+          <h1>Content Studio</h1>
+          <p class="subtitle">
+            Tier 1 dashboard: read-only inventory, health checks, and shortcuts to
+            the local site and content files. Editing stays in Neovim or VS Code.
+          </p>
+        </div>
+        <span class="badge">Not part of the production build</span>
+      </header>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Health</h2>
+          {health.map((check) => (
+            <div class="status">
+              <span class={`dot ${check.status}`}></span>
+              <div>
+                <strong>{check.label}</strong>
+                <span>{check.detail}</span>
+              </div>
+            </div>
+          ))}
+          {issues.length > 0 && (
+            <ul class="issues">
+              {issues.map((issue) => <li>{issue}</li>)}
+            </ul>
+          )}
+        </section>
+
+        <section class="panel">
+          <h2>Local pages</h2>
+          {pages.map((page) => (
+            <a class="page-link" href={page.href}>
+              <span>{page.label}</span>
+              <small>{page.note}</small>
+            </a>
+          ))}
+        </section>
+
+        <section class="panel">
+          <h2>Project summary</h2>
+          {projects.length === 0 ? (
+            <p>No projects loaded yet.</p>
+          ) : (
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Project</th>
+                    <th>Category</th>
+                    <th>Featured</th>
+                    <th>Order</th>
+                    <th>Page</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {projects
+                    .sort((a, b) => a.data.order - b.data.order)
+                    .map((project) => (
+                      <tr>
+                        <td>{project.data.title}</td>
+                        <td>{project.data.category === 'cs' ? 'CS' : 'Sound'}</td>
+                        <td>{project.data.featured ? 'yes' : 'no'}</td>
+                        <td>{project.data.order}</td>
+                        <td><a href={withBase(`projects/${project.data.slug}.html`)}>Open</a></td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Content files</h2>
+        <p>
+          Content root: <code>{contentRoot}</code><br />
+          Images: <code>{assetRoot}</code><br />
+          Code snippets: <code>{codeRoot}</code>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Modified</th>
+                <th>Size</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {inventory.map((file) => (
+                <tr>
+                  <td>
+                    <code>{file.relative}</code>
+                    <div class="file-actions">
+                      <button class="copy" type="button" data-copy={file.absolute}>
+                        Copy path
+                      </button>
+                      <a href={`vscode://file${file.absolute}`}>Open in VS Code</a>
+                    </div>
+                  </td>
+                  <td>{file.modified}</td>
+                  <td>{formatSize(file.size)}</td>
+                  <td class={file.valid ? 'valid' : 'invalid'}>
+                    {file.valid ? 'valid' : file.error}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note">
+        Tier 1 is intentionally read-only. Once the content model is stable, the
+        next step is a JSON editor with schema validation and a live preview iframe.
+      </p>
+    </div>
+
+    <script>
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const value = button.getAttribute('data-copy');
+          if (!value) return;
+
+          try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = 'Copied';
+            setTimeout(() => {
+              button.textContent = 'Copy path';
+            }, 1200);
+          } catch {
+            button.textContent = 'Copy failed';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import SkillsList from '../components/SkillsList.astro';
+import { markdownInline } from '../lib/markdown';
+import background from '../assets/images/background.jpg';
+import backgroundPortrait from '../assets/images/background_portrait.jpg';
+
+const site = await getEntry('site', 'site');
+const home = await getEntry('home', 'home');
+const skills = await getEntry('skills', 'skills');
+
+if (!site || !home || !skills) {
+  throw new Error('Missing home page content');
+}
+
+const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const heroDesktop = await getImage({
+  src: background,
+  width: 1920,
+  format: 'webp',
+  quality: 82,
+});
+
+const heroPortrait = await getImage({
+  src: backgroundPortrait,
+  width: 1100,
+  format: 'webp',
+  quality: 82,
+});
+
+const aboutHtml = home.data.about.paragraphs.map(markdownInline).join('<br /><br />');
+---
+<BaseLayout title={site.data.title} description={site.data.description}>
+  <header
+    id="header"
+    style={`--hero-desktop: url(${heroDesktop.src}); --hero-portrait: url(${heroPortrait.src});`}
+  >
+    <div class="general">
+      <div class="header-text">
+        <h1>
+          {home.data.hero.greeting}<br />
+          <span class="hero-name">{home.data.hero.name}</span>
+        </h1>
+        <div class="hero-role">
+          <div id="changingTitle" data-titles={JSON.stringify(home.data.hero.titles)}>
+            {home.data.hero.titles[0]}
+          </div>
+          <div id="changingText" data-descriptions={JSON.stringify(home.data.hero.descriptions)}>
+            <span>{home.data.hero.descriptions[0]}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="general">
+      <div class="row">
+        <div class="column1">
+          <h2 class="centerTitle">
+            {home.data.about.title.lead} <span>{home.data.about.title.accent}</span>
+          </h2>
+          <div class="aboutText">
+            <p set:html={aboutHtml} />
+          </div>
+        </div>
+        <SkillsList title={home.data.skillsTitle} categories={skills.data.categories} />
+      </div>
+    </div>
+  </section>
+
+  <FeaturedProjects projects={featured} />
+
+  <Contact />
+</BaseLayout>

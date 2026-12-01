@@ -1,0 +1,47 @@
+{
+  "slug": "cretaceous-clash",
+  "anchor": "CRETACEOUS_CLASH",
+  "title": "Cretaceous Clash",
+  "titleAccent": " Clash",
+  "category": "cs",
+  "featured": false,
+  "order": 4,
+  "summary": "A 2D robot-and-dinosaur-themed turn-based strategy game built in C/C++ on a five-person team using a custom engine.",
+  "body": "A 2D robot-and-dinosaur-themed turn-based strategy game built in C/C++ on a five-person team between September 2024 - April 2025 using our own custom engine.\n\nWhile this project has completed its lifecycle as a school assignment, my team and I are currently refining and polishing it for a planned Steam release in Summer 2026.\n\n## Contributions include\n- A custom OpenGL/GLFW based graphics system\n  - Custom shaders\n  - Batch rendering\n  - Depth drawing\n  - TrueType font support\n  - 2D meshes and textures\n- A custom FMOD based audio system (with code samples below!)\n  - Auto-ducking music to bring out SFX\n  - Seamless fading between themed variations of tracks\n  - Lowpass filtering system on focus loss or menu activation\n  - Adaptive beat tracking\n- Designed, recorded, and implemented SFX and music\n- Level selection system to allow for replayability\n- Used JSON through JSON For Modern C++ to serialize all entities, components, and scenes\n- Led task management and tracking for the team\n- Wrote up a technical specification providing a high overview of our engine and its systems",
+  "role": "Audio Programmer",
+  "media": {
+    "type": "youtube",
+    "src": "Gm1vMGP0NTk",
+    "title": "Cretaceous Clash gameplay"
+  },
+  "links": [],
+  "code": [
+    {
+      "label": "FMOD Music Class and Data Struct",
+      "file": "fmodMusicDataImplementation.cpp",
+      "lang": "cpp"
+    },
+    {
+      "label": "FMOD Auto-Ducking",
+      "file": "fmodSideChainingImplementation.cpp",
+      "lang": "cpp"
+    },
+    {
+      "label": "FMOD Track Toggling",
+      "file": "fmodBsideImplementation.cpp",
+      "lang": "cpp"
+    },
+    {
+      "label": "FMOD LPF and Beat Tracking",
+      "file": "fmodLPFandBeatTrackingImplementation.cpp",
+      "lang": "cpp"
+    }
+  ],
+  "tags": [
+    "audio",
+    "fmod",
+    "custom-engine",
+    "gameplay"
+  ],
+  "cover": "cover-cretaceous-clash.jpg"
+}

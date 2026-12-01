@@ -1,0 +1,30 @@
+{
+  "slug": "driftveil-city",
+  "anchor": "DRIFTVEIL_CITY",
+  "title": "Driftveil City",
+  "titleAccent": "Driftveil",
+  "category": "music",
+  "featured": false,
+  "order": 30,
+  "summary": "A 12-piece jazz ensemble arrangement of Driftveil City from Pokemon Black and White.",
+  "body": "This piece was arranged in June of 2024 and brought to DigiPen's Jazz Dragons in September of the same year, where we performed it for the first time that December.\n\n<i>Driftveil City</i> comes from <i>Pokemon Black and White</i> and was composed by Hitomi Sato, featuring an iconic melody, deep groovy bassline, and some perfect jazzy chords for a 12-piece jazz ensemble.",
+  "role": "Arranger",
+  "media": {
+    "type": "youtube",
+    "src": "pr9XvBPXkc0",
+    "title": "Driftveil City performance"
+  },
+  "links": [
+    {
+      "label": "View Sheet Music",
+      "href": "https://musescore.com/user/40012312/scores/13892938?share=copy_link"
+    }
+  ],
+  "code": [],
+  "tags": [
+    "music",
+    "arrangement",
+    "jazz"
+  ],
+  "cover": "cover-driftveil-city.jpg"
+}

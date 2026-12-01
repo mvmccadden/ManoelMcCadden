@@ -1,0 +1,42 @@
+---
+import { Code } from 'astro:components';
+
+type CodeLang = 'cpp' | 'js' | 'c' | 'glsl' | 'bash' | 'json';
+
+interface CodeItem {
+  label: string;
+  file: string;
+  lang: CodeLang;
+}
+
+interface Props {
+  items: CodeItem[];
+}
+
+const { items } = Astro.props;
+const files = import.meta.glob('../content/code/*', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
+function codeFor(filename: string): string {
+  const key = Object.keys(files).find((path) => path.endsWith(`/${filename}`));
+
+  if (!key) {
+    throw new Error(`Code file not found in src/content/code: ${filename}`);
+  }
+
+  return files[key];
+}
+---
+{items.length > 0 && (
+  <div class="codeButtons">
+    {items.map((item) => (
+      <details class="code-disclosure">
+        <summary class="button3">{item.label}</summary>
+        <Code code={codeFor(item.file)} lang={item.lang} theme="github-dark" />
+      </details>
+    ))}
+  </div>
+)}
