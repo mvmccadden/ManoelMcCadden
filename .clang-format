@@ -1,0 +1,19 @@
+        BasedOnStyle: LLVM
+        BreakBeforeBraces: Allman
+        IndentWidth: 2
+        ColumnLimit: 80
+
+        # Template Line Breaking
+        BreakTemplateDeclarations: Yes
+
+        # Namespace Indentation Settings
+        NamespaceIndentation: All
+        FixNamespaceComments: true
+
+        # Class/Object Indentation Settings
+        AccessModifierOffset: -2
+        IndentAccessModifiers: false
+
+        # General Alignment
+        IndentCaseLabels: true
+      

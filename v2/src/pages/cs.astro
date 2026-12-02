@@ -2,13 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import { byOrder, inCsPortfolio } from '../lib/projects';
 
-const projects = (await getCollection('projects', ({ data }) => data.category === 'cs')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const projects = (await getCollection('projects', inCsPortfolio)).sort(byOrder);
 ---
 <BaseLayout
-  title="CS Portfolio | Manoel V. McCadden"
+  title="CS and Game Dev Portfolio | Manoel V. McCadden"
   description="Manoel V. McCadden's computer science, audio programming, and game development portfolio."
 >
   <div id="headerNoImg"></div>
@@ -16,9 +15,8 @@ const projects = (await getCollection('projects', ({ data }) => data.category ==
     projects={projects}
     asPage
     id="portfolioProgramming"
-    eyebrow="Channel Select"
-    title="CS Work"
-    accent="CS"
-    description="Programming, audio systems, and game development projects. Select a channel for the full write-up."
+    title="CS and Game Dev Portfolio"
+    accent="Game Dev"
+    titleHtml="<span>CS</span> and <span>Game Dev</span> Portfolio"
   />
 </BaseLayout>

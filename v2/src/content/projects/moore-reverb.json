@@ -6,9 +6,16 @@
   "category": "cs",
   "featured": false,
   "order": 3,
-  "summary": "A JUCE application built for testing, visualizing, and applying Moore Reverb to user files.",
-  "body": "A JUCE application built for testing, visualizing, and applying Moore Reverb to user files.\n\n## Key features\n- .wav file I/O\n- Moore Reverb DSP\n- Impulse Response Graph\n- Real-Time Parameter Control",
+  "summary": "A JUCE application for testing, visualizing, and applying Moore Reverb to audio files.",
+  "body": "## Key features\n- .wav file I/O\n- Moore Reverb DSP\n- Impulse response graph\n- Real-time parameter control",
   "role": "Programmer",
+  "team": "Solo",
+  "timeline": "Spring 2026",
+  "status": "Source available on GitHub",
+  "tech": [
+    "C++",
+    "JUCE"
+  ],
   "media": {
     "type": "youtube",
     "src": "-WL5hCiczxE",
@@ -16,7 +23,7 @@
   },
   "links": [
     {
-      "label": "Check out the application for yourself!",
+      "label": "View source on GitHub",
       "href": "https://github.com/mvmccadden/juce_reverbproject"
     }
   ],
@@ -28,9 +35,10 @@
     }
   ],
   "tags": [
-    "audio",
-    "dsp",
-    "juce"
+    "Audio",
+    "Tools",
+    "Programming",
+    "Graphics"
   ],
   "cover": "cover-moore-reverb.jpg"
 }

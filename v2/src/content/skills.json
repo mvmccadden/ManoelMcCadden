@@ -1,6 +1,13 @@
 {
   "categories": [
     {
+      "title": "Core Strengths:",
+      "details": [
+        "C/C++ audio programming, real-time DSP, and game audio integration",
+        "Custom engine and tool development; music and sound design"
+      ]
+    },
+    {
       "title": "Programming Languages:",
       "details": [
         "C/C++, Python",
@@ -8,40 +15,39 @@
       ]
     },
     {
-      "title": "CS Topics:",
+      "title": "Game Audio & Middleware:",
       "details": [
-        "DSP, Real-Time Interactive Sound Synthesis, Computational Acoustics, Memory Management, Multithreading, Data Structures, Algorithms, Operating Systems, Computer Architecture"
+        "Wwise, FMOD, Unreal Engine 5, Real-Time Interactive Sound Synthesis, DSP, Computational Acoustics"
       ]
     },
     {
-      "title": "Libraries & APIs:",
+      "title": "CS Topics:",
       "details": [
-        "OpenGL, GLFW, GLM, Dear ImGui, JSON for Modern C++",
-        "[Familiar with: Vulkan]"
+        "Memory Management, Multithreading, Data Structures, Algorithms, Operating Systems, Computer Architecture"
+      ]
+    },
+    {
+      "title": "Graphics & Systems:",
+      "details": [
+        "OpenGL, GLFW, GLM, Dear ImGui, Custom C++ Engine Development, Art & Audio Pipeline Development"
       ]
     },
     {
       "title": "Development Tools:",
       "details": [
-        "Perforce, Git, Doxygen, Make, Visual Studio, NeoVim"
+        "Perforce, Git, Doxygen, Make, Visual Studio, Neovim"
       ]
     },
     {
       "title": "Development Practices:",
       "details": [
-        "Code Reviews, Unit Testing, Debugging, Profiling, Code Documentation, Technical Writing"
-      ]
-    },
-    {
-      "title": "Game & Audio Software",
-      "details": [
-        "Wwise, FMOD, Unreal Engine 5, C++ Custom Engine, Art & Audio Pipeline Development"
+        "Code reviews, unit testing, debugging, profiling, code documentation, technical writing"
       ]
     },
     {
       "title": "Audio Engineering:",
       "details": [
-        "Mixing, Vocal and Instrument Recording, Live Event & Studio Setup/Teardown, FL Studio, Ableton, Reaper"
+        "Mixing, vocal and instrument recording, live event and studio setup/teardown, FL Studio, Ableton Live, Reaper"
       ]
     }
   ]

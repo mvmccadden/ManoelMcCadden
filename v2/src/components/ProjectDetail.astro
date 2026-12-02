@@ -1,40 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import CodeTabs from './CodeTabs.astro';
 import MediaEmbed from './MediaEmbed.astro';
 import ProjectTitle from './ProjectTitle.astro';
-import { markdownToHtml } from '../lib/markdown';
-import { withBase } from '../lib/url';
+import { markdownInline, markdownToHtml } from '../lib/markdown';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
-const categoryLabel = project.data.category === 'cs' ? 'CS' : 'Sound';
-const categoryPage = project.data.category === 'cs' ? 'cs.html' : 'music.html';
 const anchor = project.data.anchor ?? project.data.slug;
+const summaryHtml = markdownInline(project.data.summary);
 const bodyHtml = markdownToHtml(project.data.body || project.data.summary);
-
-const siblings = (
-  await getCollection('projects', ({ data }) => data.category === project.data.category)
-).sort((a, b) => a.data.order - b.data.order);
-
-const channelIndex = siblings.findIndex((item) => item.id === project.id);
-const channel = String(Math.max(channelIndex, 0) + 1).padStart(2, '0');
-const previous = channelIndex > 0 ? siblings[channelIndex - 1] : null;
-const next =
-  channelIndex >= 0 && channelIndex < siblings.length - 1 ? siblings[channelIndex + 1] : null;
+const stats = [
+  { label: 'Role', value: project.data.role },
+  { label: 'Timeline', value: project.data.timeline },
+  { label: 'Status', value: project.data.status },
+  { label: 'Tech', value: project.data.tech.length > 0 ? project.data.tech.join(', ') : undefined },
+].filter((item) => item.value);
+const showStats = project.data.showInfo && stats.length > 0;
 ---
 <article class="project-page" id={anchor}>
   <div class="general">
-    <a class="back-link" href={withBase(categoryPage)}>Back to {categoryLabel} Portfolio</a>
-
     <header class="project-page-header">
-      <p class="project-kicker">
-        Channel {channel} · {categoryLabel}{project.data.role && ` · ${project.data.role}`}
-      </p>
       <h1 class="centerTitle">
         <ProjectTitle
           title={project.data.title}
@@ -42,18 +31,33 @@ const next =
           html={project.data.titleHtml}
         />
       </h1>
+      <p class="project-summary" set:html={summaryHtml} />
       {project.data.tags.length > 0 && (
-        <ul class="tag-list" aria-label="Project tags">
+        <ul class="project-tags" aria-label="Project roles">
           {project.data.tags.map((tag) => <li>{tag}</li>)}
         </ul>
       )}
     </header>
 
-    <div class="row">
-      <div class="column1">
+    <div class="project-top-row">
+      <div class="project-main-column">
+        {showStats && (
+          <aside class="project-quicklook" aria-label="Project metadata">
+            <div class="project-stats-card">
+              <dl class="project-stats-list">
+                {stats.map((item) => (
+                  <div>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </aside>
+        )}
         <div class="project-body" set:html={bodyHtml} />
       </div>
-      <div class="column2">
+      <div class="column2 project-media-panel">
         <MediaEmbed media={project.data.media} />
         {project.data.links.map((link) => (
           <a href={link.href} class="linkButton">{link.label}</a>
@@ -62,28 +66,5 @@ const next =
     </div>
 
     <CodeTabs items={project.data.code} />
-
-    <nav class="project-pager" aria-label="Project navigation">
-      <div>
-        {previous ? (
-          <a href={withBase(`projects/${previous.data.slug}.html`)}>
-            <span>Previous Channel</span>
-            <strong>{previous.data.title}</strong>
-          </a>
-        ) : (
-          <span class="pager-empty" />
-        )}
-      </div>
-      <div>
-        {next ? (
-          <a href={withBase(`projects/${next.data.slug}.html`)}>
-            <span>Next Channel</span>
-            <strong>{next.data.title}</strong>
-          </a>
-        ) : (
-          <span class="pager-empty" />
-        )}
-      </div>
-    </nav>
   </div>
 </article>

@@ -8,13 +8,11 @@ import { withBase } from '../lib/url';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  index: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 const cover = project.data.cover ? imageByFilename(project.data.cover) : null;
 const category = project.data.category === 'cs' ? 'CS' : 'Sound';
-const channel = String(index + 1).padStart(2, '0');
 const anchor = project.data.anchor ?? project.data.slug;
 const href = withBase(`projects/${project.data.slug}.html`);
 ---
@@ -42,8 +40,11 @@ const href = withBase(`projects/${project.data.slug}.html`);
         </span>
       </div>
     )}
-    <span class="channel-number">CH {channel}</span>
-    <span class="channel-category">{category}</span>
+    {project.data.tags.length > 0 && (
+      <ul class="tile-tags" aria-label="Project tags">
+        {project.data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    )}
   </div>
   <div class="channel-info">
     <span class="channel-title">
@@ -54,6 +55,6 @@ const href = withBase(`projects/${project.data.slug}.html`);
       />
     </span>
     <span class="channel-summary" set:html={markdownInline(project.data.summary)} />
-    <span class="channel-cta">Open Channel</span>
+    <span class="channel-cta">Open Project</span>
   </div>
 </a>

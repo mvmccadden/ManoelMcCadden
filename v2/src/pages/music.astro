@@ -2,13 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import { byOrder, inMusicPortfolio } from '../lib/projects';
 
-const projects = (await getCollection('projects', ({ data }) => data.category === 'music')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const projects = (await getCollection('projects', inMusicPortfolio)).sort(byOrder);
 ---
 <BaseLayout
-  title="Sound Portfolio | Manoel V. McCadden"
+  title="Music and Sound Design Portfolio | Manoel V. McCadden"
   description="Manoel V. McCadden's sound design, music, and arranging portfolio."
 >
   <div id="headerNoImg"></div>
@@ -16,9 +15,8 @@ const projects = (await getCollection('projects', ({ data }) => data.category ==
     projects={projects}
     asPage
     id="portfolioMusic"
-    eyebrow="Channel Select"
-    title="Sound Work"
-    accent="Sound"
-    description="Music, sound design, and arrangement projects. Select a channel for the full write-up."
+    title="Music and Sound Design Portfolio"
+    accent="Sound Design"
+    titleHtml="<span>Music</span> and <span>Sound Design</span> Portfolio"
   />
 </BaseLayout>

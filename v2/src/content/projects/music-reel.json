@@ -6,9 +6,12 @@
   "category": "music",
   "featured": true,
   "order": 10,
-  "summary": "A selection of music and sound design work from my last three years at DigiPen.",
-  "body": "Check out some of my best music and sound design works throughout my last 3 years at DigiPen! Highlighted works include cutscene and enemy sound design from <span><b>Hyperfist</b></span>, music and sound design from <span><b>Cretaceous Clash</b></span>, and a <span><b>Trailer Redesign</b></span> of the Dead Cells animated trailer.\n\nIf you like what you hear, please check out my arrangements in the Sound Portfolio or stroll through my CS Portfolio where I have included games that I have not only programmed on, but also composed and done sound design for!",
+  "summary": "A selection of music and sound design work from my past three years at DigiPen.",
+  "body": "This reel highlights cutscene and enemy sound design from <span><b>Hyperfist</b></span>, music and sound design from <span><b>Cretaceous Clash</b></span>, and a <span><b>Trailer Redesign</b></span> of the Dead Cells animated trailer.\n\nIf you like what you hear, explore my arrangements in the Music and Sound Design Portfolio, or visit my CS and Game Dev Portfolio to see games I have programmed, composed for, and designed sound for.",
   "role": "Composer and Sound Designer",
+  "team": "Solo",
+  "timeline": "Past three years at DigiPen",
+  "status": "Showreel",
   "media": {
     "type": "youtube",
     "src": "exSTwr-8tlk",
@@ -17,9 +20,9 @@
   "links": [],
   "code": [],
   "tags": [
-    "music",
-    "sound-design",
-    "reel"
+    "Music",
+    "Sound Design"
   ],
-  "cover": "cover-music-reel.jpg"
+  "cover": "cover-music-reel.jpg",
+  "showInfo": false
 }

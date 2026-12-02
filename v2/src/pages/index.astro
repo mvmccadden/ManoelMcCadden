@@ -63,12 +63,14 @@ const aboutHtml = home.data.about.paragraphs.map(markdownInline).join('<br /><br
   <section id="about">
     <div class="general">
       <div class="row">
-        <div class="column1">
+        <div class="column1 about-column">
           <h2 class="centerTitle">
             {home.data.about.title.lead} <span>{home.data.about.title.accent}</span>
           </h2>
-          <div class="aboutText">
-            <p set:html={aboutHtml} />
+          <div class="about-panel">
+            <div class="aboutText">
+              <p set:html={aboutHtml} />
+            </div>
           </div>
         </div>
         <SkillsList title={home.data.skillsTitle} categories={skills.data.categories} />

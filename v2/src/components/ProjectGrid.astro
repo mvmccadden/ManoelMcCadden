@@ -7,6 +7,7 @@ interface Props {
   projects: CollectionEntry<'projects'>[];
   title: string;
   accent?: string;
+  titleHtml?: string;
   eyebrow?: string;
   description?: string;
   id?: string;
@@ -17,6 +18,7 @@ const {
   projects,
   title,
   accent,
+  titleHtml,
   eyebrow,
   description,
   id,
@@ -25,25 +27,35 @@ const {
 
 const Heading = asPage ? 'h1' : 'h2';
 const headingId = id ? `${id}-title` : undefined;
+const columns = 4;
+const fillerCount = (columns - (projects.length % columns)) % columns;
 ---
 <section id={id} class="channel-section" aria-labelledby={headingId}>
   <div class="general">
     <header class="channel-heading">
       {eyebrow && <p class="channel-eyebrow">{eyebrow}</p>}
       <Heading id={headingId} class="centerTitle">
-        <ProjectTitle title={title} accent={accent} />
+        <ProjectTitle title={title} accent={accent} html={titleHtml} />
       </Heading>
       {description && <p class="channel-description">{description}</p>}
     </header>
 
     {projects.length > 0 ? (
       <div class="channel-grid">
-        {projects.map((project, index) => (
-          <ProjectTile project={project} index={index} />
+        {projects.map((project) => (
+          <ProjectTile project={project} />
+        ))}
+        {Array.from({ length: fillerCount }).map(() => (
+          <div class="channel-tile channel-tile-empty" aria-hidden="true">
+            <div class="channel-screen channel-screen-empty">
+              <span class="channel-coming-soon">Coming Soon</span>
+            </div>
+            <div class="channel-info channel-info-empty" />
+          </div>
         ))}
       </div>
     ) : (
-      <p class="channel-empty">No projects have been added to this channel yet.</p>
+      <p class="channel-empty">No projects have been added yet.</p>
     )}
   </div>
 </section>

@@ -7,8 +7,11 @@
   "featured": false,
   "order": 20,
   "summary": "A jazz arrangement suite based on U.N. Squadron, arranged for DigiPen's Jazz Dragons.",
-  "body": "My newest piece for DigiPen's Jazz Dragons arranged throughout late 2024 and into early 2025. First debuted by the Jazz Dragons in late April of the same year.\n\nOriginally called <i>Oil Field Base</i> and done as an arrangement of the level of the same name, this piece turned into a suite with custom transitions to showcase some of my favorite songs and moments from the SNES classic <i>U.N. Squadron</i>.\n\nAll music transcribed and arranged was composed by Manami Matsumae and helps to convey the journey as you fight for the mighty country of Asran.",
+  "body": "I arranged this suite for DigiPen's Jazz Dragons between late 2024 and early 2025. It premiered in April 2025.\n\nOriginally called <i>Oil Field Base</i> and arranged from the level of the same name, this piece grew into a suite with custom transitions that showcase some of my favorite songs and moments from the SNES classic <i>U.N. Squadron</i>.\n\nAll transcribed and arranged music was composed by Manami Matsumae. The suite is meant to convey the journey as you fight for the mighty country of Asran.",
   "role": "Arranger",
+  "team": "Solo",
+  "timeline": "Late 2024–April 2025",
+  "status": "Performed live",
   "media": {
     "type": "youtube",
     "src": "rk4gtOu_ciA",
@@ -16,15 +19,13 @@
   },
   "links": [
     {
-      "label": "View Sheet Music",
+      "label": "View sheet music on MuseScore",
       "href": "https://musescore.com/user/40012312/scores/21072727/s/5RSGGl?share=copy_link"
     }
   ],
   "code": [],
   "tags": [
-    "music",
-    "arrangement",
-    "jazz"
+    "Music"
   ],
   "cover": "cover-fight-for-asran.jpg"
 }

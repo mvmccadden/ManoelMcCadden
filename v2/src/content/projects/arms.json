@@ -6,9 +6,16 @@
   "category": "cs",
   "featured": true,
   "order": 2,
-  "summary": "A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound due to different materials, and microphone/speaker settings. Check it out on Github!",
-  "body": "A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound due to different materials, and microphone/speaker settings. Check it out on Github!\n\n## Key features\n- .wav file I/O for digitally processing samples to simulate them within given rooms\n- Physical ray modeled reverberance\n- Schroeder (Sabine Formula) modeled reverberance\n- Built using SFML to visualize rooms and their physically modeled rays\n\n## Custom scripting system\n- Custom material creation\n- Custom room generation\n- Customizable microphone settings\n- Customizable speaker settings",
+  "summary": "A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound with different materials and microphone/speaker settings.",
+  "body": "## Key features\n- .wav file I/O for digitally processing samples to simulate them within given rooms\n- Physical ray modeled reverberance\n- Schroeder (Sabine formula) modeled reverberance\n- Built using SFML to visualize rooms and their physically modeled rays\n\n## Custom scripting system\n- Custom material creation\n- Custom room generation\n- Customizable microphone settings\n- Customizable speaker settings",
   "role": "Programmer",
+  "team": "Solo",
+  "timeline": "Fall 2025",
+  "status": "Source available on GitHub",
+  "tech": [
+    "C++",
+    "SFML"
+  ],
   "media": {
     "type": "image",
     "src": "ARMS_Example.png",
@@ -16,7 +23,7 @@
   },
   "links": [
     {
-      "label": "Check it out on Github!",
+      "label": "View source on GitHub",
       "href": "https://github.com/mvmccadden/ARMS/"
     }
   ],
@@ -28,10 +35,10 @@
     }
   ],
   "tags": [
-    "audio",
-    "dsp",
-    "simulation",
-    "sfml"
+    "Audio",
+    "Tools",
+    "Programming",
+    "Graphics"
   ],
   "cover": "ARMS_Example.png"
 }

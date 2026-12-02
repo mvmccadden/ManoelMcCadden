@@ -34,7 +34,7 @@ function codeFor(filename: string): string {
   <div class="codeButtons">
     {items.map((item) => (
       <details class="code-disclosure">
-        <summary class="button3">{item.label}</summary>
+        <summary>{item.label}</summary>
         <Code code={codeFor(item.file)} lang={item.lang} theme="github-dark" />
       </details>
     ))}

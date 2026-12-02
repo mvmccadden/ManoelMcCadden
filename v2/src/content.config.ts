@@ -69,6 +69,11 @@ const project = z.object({
   body: z.string().default(''),
   cover: z.string().optional(),
   role: z.string().optional(),
+  team: z.string().optional(),
+  timeline: z.string().optional(),
+  status: z.string().optional(),
+  tech: z.array(z.string()).default([]),
+  showInfo: z.boolean().default(true),
   media: z
     .object({
       type: z.enum(['youtube', 'iframe', 'image']),

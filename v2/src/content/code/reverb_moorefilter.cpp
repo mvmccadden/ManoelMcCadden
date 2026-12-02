@@ -20,6 +20,9 @@
  *  \param a
  *    The allpass coefficent passed for the allpass filter
  *
+ *  \param delay
+ *    The comb filter delay
+ *
  *  \returns
  *    The modified sample data with an applied allpass filter
  */

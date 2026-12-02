@@ -6,9 +6,17 @@
   "category": "cs",
   "featured": false,
   "order": 6,
-  "summary": "A 2D procedurally generated pirate-themed rogue-like built in C/C++ on a three-person team using a custom engine.",
-  "body": "A 2D procedurally generated pirate-themed rogue-like built in C/C++ on a three-person team between January - May 2024 using our own custom engine and the DigiPen Graphics Library.\n\n## Contributions include\n- Grid-based level generation where the values of each index corresponded to a tile type\n- Procedural level generation with focus on ensuring all enemies were accessible by the player\n- Collision between player and level objects based on tile types\n- Player controller, stats, and behaviors\n- UI to indicate health and level time remaining\n- Health system that gave player health back based on if all enemies were killed\n- Combat system between player and enemies\n- Three enemy types with different stats to add variety to gameplay and levels\n- SFX and music design and implementation",
+  "summary": "A 2D procedurally generated pirate-themed roguelike built in C/C++ with a custom engine.",
+  "body": "## Contributions include\n- Grid-based level generation using tile-type indices\n- Procedural level generation with a focus on ensuring all enemies are reachable\n- Tile-based collision between the player and level objects\n- Player controller, stats, and behaviors\n- HUD showing health and remaining level time\n- Health system that restored health when all enemies were defeated\n- Player-enemy combat system\n- Three enemy types with distinct stats\n- Designed and implemented SFX and music",
   "role": "Programmer",
+  "team": "3-person team",
+  "timeline": "January–May 2024",
+  "status": "Course project · no public build",
+  "tech": [
+    "C/C++",
+    "Custom engine",
+    "DigiPen Graphics Library"
+  ],
   "media": {
     "type": "youtube",
     "src": "WHKU3hS4X0U",
@@ -17,9 +25,12 @@
   "links": [],
   "code": [],
   "tags": [
-    "gameplay",
-    "procedural-generation",
-    "custom-engine"
+    "Game",
+    "Audio",
+    "Music",
+    "Sound Design",
+    "Engine",
+    "Programming"
   ],
   "cover": "cover-rogue-waters.jpg"
 }

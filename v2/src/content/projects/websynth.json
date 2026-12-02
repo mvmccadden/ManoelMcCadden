@@ -7,8 +7,15 @@
   "featured": false,
   "order": 5,
   "summary": "A browser-based polyphonic synthesizer built with p5.js, featuring four waveforms and real-time visualization.",
-  "body": "A browser-based polyphonic synthesizer using p5.js that features four distinct waveforms and real-time visualization. While initially developed as a tool to help teach high school students the basics of programming, it evolved into a personal project exploring audio synthesis through visualization.\n\n## Key features\n- 4 selectable waveforms\n- Polyphonic playback for chords and harmonies\n- Interactive drag and drop GUI\n- MIDI-style input using a standard computer keyboard\n- Live visualization of frequency, amplitude, and MIDI note data\n\nA key technical challenge I faced during this project was attempting to mitigate the audible clicks from oscillators as they started and stopped. While I implemented solutions such as amplitude ramping and ADSR envelopes, I found that the key issue lay within the lack of granular control given through the p5 framework.\n\nThrough this experience I learned valuable information in synthesis visualization and look forward to re-implementing this through C++ and PortAudio and/or JUCE in the future to gain greater control over the audio stream and produce seamless output.",
+  "body": "While initially developed as a tool to help high school students learn the basics of programming, this project evolved into a personal exploration of audio synthesis through visualization.\n\n## Key features\n- Four selectable waveforms\n- Polyphonic playback for chords and harmonies\n- Interactive drag and drop GUI\n- MIDI-style input using a standard computer keyboard\n- Live visualization of frequency, amplitude, and MIDI note data\n\nA key technical challenge I faced during this project was mitigating the audible clicks from oscillators as they started and stopped. While I implemented solutions such as amplitude ramping and ADSR envelopes, I found that the key issue was the p5 framework's limited granular control.\n\nThrough this experience I learned a great deal about synthesis visualization and look forward to reimplementing this in C++ with PortAudio and/or JUCE to gain greater control over the audio stream and produce seamless output.",
   "role": "Programmer",
+  "team": "Solo",
+  "timeline": "Summer 2025",
+  "status": "Playable in browser",
+  "tech": [
+    "JavaScript",
+    "p5.js"
+  ],
   "media": {
     "type": "youtube",
     "src": "f75r6wYghYg",
@@ -16,7 +23,7 @@
   },
   "links": [
     {
-      "label": "Try out the WebSynth!",
+      "label": "Launch WebSynth",
       "href": "https://mvmccadden.github.io/WebSynth/"
     }
   ],
@@ -28,10 +35,10 @@
     }
   ],
   "tags": [
-    "audio",
-    "synthesis",
-    "p5js",
-    "javascript"
+    "Audio",
+    "Tools",
+    "Programming",
+    "Graphics"
   ],
   "cover": "cover-websynth.jpg"
 }
