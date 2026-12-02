@@ -20,6 +20,12 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
   (a, b) => a.data.order - b.data.order
 );
 
+const longestHeroTitle = home.data.hero.titles.reduce((longest, title) =>
+  title.length > longest.length ? title : longest
+);
+const longestHeroDescription = home.data.hero.descriptions.reduce((longest, description) =>
+  description.length > longest.length ? description : longest
+);
 const aboutHtml = home.data.about.paragraphs.map(markdownInline).join('<br /><br />');
 ---
 <BaseLayout title={site.data.title} description={site.data.description}>
@@ -32,11 +38,17 @@ const aboutHtml = home.data.about.paragraphs.map(markdownInline).join('<br /><br
             <span class="hero-name">{home.data.hero.name}</span>
           </h1>
           <div class="hero-role">
-            <div id="changingTitle" data-titles={JSON.stringify(home.data.hero.titles)}>
-              {home.data.hero.titles[0]}
+            <div class="hero-role-sizer" aria-hidden="true">
+              <div>{longestHeroTitle}</div>
+              <div>{longestHeroDescription}</div>
             </div>
-            <div id="changingText" data-descriptions={JSON.stringify(home.data.hero.descriptions)}>
-              <span>{home.data.hero.descriptions[0]}</span>
+            <div class="hero-role-live">
+              <div id="changingTitle" data-titles={JSON.stringify(home.data.hero.titles)}>
+                {home.data.hero.titles[0]}
+              </div>
+              <div id="changingText" data-descriptions={JSON.stringify(home.data.hero.descriptions)}>
+                <span>{home.data.hero.descriptions[0]}</span>
+              </div>
             </div>
           </div>
         </div>

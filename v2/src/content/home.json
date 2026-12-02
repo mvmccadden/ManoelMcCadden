@@ -8,7 +8,7 @@
   "about": {
     "title": { "lead": "About", "accent": "Me" },
     "paragraphs": [
-      "Hello, I'm <span><b>Manoel V. McCadden</b></span>.",
+      "Hi, I'm <span><b>Manoel V. McCadden</b></span>.",
       "I am an <span><b>Audio Programmer</b></span> and <span><b>Technical Sound Designer</b></span>, passionate about bridging the gap between audio and technology through my musical and technical backgrounds.",
       "I am currently a <span><b>Senior</b></span> at <span><b>DigiPen Institute of Technology</b></span>, pursuing my <span><b>B.S. in Computer Science and Digital Audio</b></span>. At DigiPen, I have worked on and completed several game titles as an Audio Programmer and Technical Sound Designer, where I used C and C++ to build custom systems, engines, and tools. I have also worked as a Sound Lab Assistant and Game Project TA/Mentor, helping students debug their Wwise projects, UE5 Blueprints, and C++.",
       "Outside of DigiPen, I am gaining industry experience as a <span><b>Software Engineering Intern</b></span> at <span><b>Philips</b></span>, where I work on DSP and CUDA systems for ultrasound imaging, and as a <span><b>Gameplay Programmer</b></span> at <span><b>Tactical Affairs</b></span>, where I migrate core systems from UE Blueprints into C++ and develop physics systems and tools.",

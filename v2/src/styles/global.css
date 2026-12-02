@@ -326,9 +326,29 @@ nav ul li a:hover::after
 }
 .hero-role
 {
-    font-size: clamp(36px, 4.4vw, 60px);
+    display: inline-grid;
+    justify-items: start;
+    align-items: start;
+    min-width: 5.32em;
+    font-size: clamp(32px, 4.5vw, 48px);
     font-weight: 600;
     line-height: 1.2;
+}
+.hero-role-sizer,
+.hero-role-live
+{
+    grid-area: 1 / 1;
+}
+.hero-role-sizer
+{
+    visibility: hidden;
+    pointer-events: none;
+}
+.hero-role-live
+{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 /*
@@ -1098,7 +1118,11 @@ iframe,
     }
     .hero-role
     {
-        display: inline-block;
+        justify-items: center;
+    }
+    .hero-role-live
+    {
+        align-items: center;
     }
 }
 
@@ -1108,8 +1132,7 @@ iframe,
     {
       margin: 10% 0;
     }
-    .header-text h1,
-    .hero-role
+    .header-text h1
     {
         font-size: 50px;
     }
