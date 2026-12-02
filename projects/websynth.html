@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#231e25"><title>WebSynth | Manoel V. McCadden</title><meta name="description" content="A browser-based polyphonic synthesizer built with p5.js, featuring four waveforms and real-time visualization."><link rel="canonical" href="https://mvmccadden.github.io/ManoelMcCadden/projects/websynth.html"><link rel="icon" type="image/x-icon" href="/ManoelMcCadden/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="WebSynth | Manoel V. McCadden"><meta property="og:description" content="A browser-based polyphonic synthesizer built with p5.js, featuring four waveforms and real-time visualization."><meta property="og:url" content="https://mvmccadden.github.io/ManoelMcCadden/projects/websynth.html"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/ManoelMcCadden/_astro/BaseLayout.CcDM0a9d.css"></head><body><a class="skip-link" href="#main">Skip to content</a><div id="navBar"><nav aria-label="Primary"><a class="nav-logo" href="/ManoelMcCadden/index.html" aria-label="Manoel V. McCadden home"><img src="/ManoelMcCadden/_astro/logo.DyErNlCt_Z27wq6e.webp" id="logo" alt loading="eager" decoding="async" width="115" height="115"></a><ul id="primary-navigation"><li><a href="/ManoelMcCadden/index.html">Home</a></li><li><a href="/ManoelMcCadden/cs.html">CS and Game Dev Portfolio</a></li><li><a href="/ManoelMcCadden/music.html">Music and Sound Design Portfolio</a></li><li><a href="/ManoelMcCadden/index.html#contact">Contact</a></li></ul><button id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span></button></nav></div><main id="main"><div id="headerNoImg"></div><article class="project-page" id="WEBSYNTH"><div class="general"><header class="project-page-header"><h1 class="centerTitle">Web<span>Synth</span></h1><p class="project-summary">A browser-based polyphonic synthesizer built with p5.js, featuring four waveforms and real-time visualization.</p><ul class="project-tags" aria-label="Project roles"><li>Audio</li><li>Tools</li><li>Programming</li><li>Graphics</li></ul></header><div class="project-top-row"><div class="project-main-column"><aside class="project-quicklook" aria-label="Project metadata"><div class="project-stats-card"><dl class="project-stats-list"><div><dt>Role</dt><dd>Programmer</dd></div><div><dt>Timeline</dt><dd>Summer 2025</dd></div><div><dt>Status</dt><dd>Playable in browser</dd></div><div><dt>Tech</dt><dd>JavaScript, p5.js</dd></div></dl></div></aside><div class="project-body"><p>While initially developed as a tool to help high school students learn the basics of programming, this project evolved into a personal exploration of audio synthesis through visualization.</p>
+<h2>Key features</h2>
+<ul>
+<li>Four selectable waveforms</li>
+<li>Polyphonic playback for chords and harmonies</li>
+<li>Interactive drag and drop GUI</li>
+<li>MIDI-style input using a standard computer keyboard</li>
+<li>Live visualization of frequency, amplitude, and MIDI note data</li>
+</ul>
+<p>A key technical challenge I faced during this project was mitigating the audible clicks from oscillators as they started and stopped. While I implemented solutions such as amplitude ramping and ADSR envelopes, I found that the key issue was the p5 framework&#39;s limited granular control.</p>
+<p>Through this experience I learned a great deal about synthesis visualization and look forward to reimplementing this in C++ with PortAudio and/or JUCE to gain greater control over the audio stream and produce seamless output.</p>
+</div></div><div class="column2 project-media-panel"><iframe src="https://www.youtube.com/embed/f75r6wYghYg" width="560" height="315" title="WebSynth demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://mvmccadden.github.io/WebSynth/" class="linkButton">Launch WebSynth</a></div></div><div class="codeButtons"><details class="code-disclosure"><summary>WebSynth Positional Freq/Amp</summary><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#6A737D">/*</span></span>
+<span class="line"><span style="color:#6A737D"> *  author: Manoel McCadden</span></span>
+<span class="line"><span style="color:#6A737D"> *  date:   06-23-25</span></span>
+<span class="line"><span style="color:#6A737D"> *  file:   waveshape.js</span></span>
+<span class="line"><span style="color:#6A737D"> *  details:</span></span>
+<span class="line"><span style="color:#6A737D"> *    The main file that handles combining all the wave components together</span></span>
+<span class="line"><span style="color:#6A737D"> *    and converting position data to wave data.</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *    NOTE: This is a sample of the file that has been simplified for </span></span>
+<span class="line"><span style="color:#6A737D"> *    readers convience.</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span></span>
+<span class="line"><span style="color:#6A737D"> *    This Sample demonstrates the WaveShape class, how it is extended to make</span></span>
+<span class="line"><span style="color:#6A737D"> *    specific shapes such as SineWaves, and how the position of each WaveShape</span></span>
+<span class="line"><span style="color:#6A737D"> *    is used to determine it's frequency and amplitude.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Used to set the min and max freq and min and max amp avaliable</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MAX_FREQ</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 11000</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MIN_FREQ</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 15</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MAX_LOG_FREQ</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Math.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">MAX_FREQ</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MIN_LOG_FREQ</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Math.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">MIN_FREQ</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MAX_AMP</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> MIN_AMP</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  Constructs a new base wave shape that can be drawn, played, </span></span>
+<span class="line"><span style="color:#6A737D"> *  and collided with.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> WaveShape</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  static</span><span style="color:#FFAB70"> waveID</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  static</span><span style="color:#B392F0"> IncrementWaveID</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> WaveShape.waveID</span><span style="color:#F97583">++</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  constructor</span><span style="color:#E1E4E8">([</span><span style="color:#FFAB70">x</span><span style="color:#E1E4E8">,</span><span style="color:#FFAB70">y</span><span style="color:#E1E4E8">], </span><span style="color:#FFAB70">size</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">waveType</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.x </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x;</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.y </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> y;</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.size </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> size;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.shape </span><span style="color:#F97583">=</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Shape</span><span style="color:#E1E4E8">([</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">], </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, [</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">]);</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.collider </span><span style="color:#F97583">=</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Collider</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.shape);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.osc </span><span style="color:#F97583">=</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Osc</span><span style="color:#E1E4E8">(waveType);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">    // A toggle flag used to turn on and off sustain</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.sustain </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // A selection variable used to connect objects to the mouse movement</span></span>
+<span class="line"><span style="color:#6A737D">    // in order to move them around the plane</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.selected </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.latestNote </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> MIDI_NOTES</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">];</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.octave </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> Math.</span><span style="color:#B392F0">round</span><span style="color:#E1E4E8">(x </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> (windowSize.x </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> TOTAL_OCTAVES</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> MAX_OCTAVE</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.id </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> WaveShape.</span><span style="color:#B392F0">IncrementWaveID</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  Select</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#6A737D">    // Set this to the selected wave and unselected wave if one is selected</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(selectedWave </span><span style="color:#F97583">!=</span><span style="color:#9ECBFF"> 'undefined'</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">      selectedWave.</span><span style="color:#B392F0">Unselect</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">    selectedWave </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> this</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.selected </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#6A737D">    // Add the last playing note to the playing list to ensure it stays </span></span>
+<span class="line"><span style="color:#6A737D">    // playing if sustain is active</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.sustain </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">      playingNotes.</span><span style="color:#B392F0">push</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.latestNote);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  Unselect</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#E1E4E8">    selectedWave </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> 'undefined'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.selected </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.sustain </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">      this</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">Stop</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  Update</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#6A737D">    // Update shape position and size as needed</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.shape.</span><span style="color:#B392F0">SetPos</span><span style="color:#E1E4E8">([</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.x, </span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.y]);</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.shape.</span><span style="color:#B392F0">SetSize</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.size);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // Get the positions shape and convert to a freq and amp for the osc</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#E1E4E8"> [</span><span style="color:#79B8FF">x</span><span style="color:#E1E4E8">,</span><span style="color:#79B8FF">y</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> this</span><span style="color:#E1E4E8">.shape.Pos</span></span>
+<span class="line"><span style="color:#6A737D">    // We use the log freqeucnies to move it to the correct location on </span></span>
+<span class="line"><span style="color:#6A737D">    // screen relative to a logrithmic scale and then exponent it</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.osc.</span><span style="color:#B392F0">SetFreq</span><span style="color:#E1E4E8">(Math.</span><span style="color:#B392F0">exp</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">constrain</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">map</span><span style="color:#E1E4E8">(x, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, windowSize.x, </span><span style="color:#79B8FF">MIN_LOG_FREQ</span></span>
+<span class="line"><span style="color:#E1E4E8">      , </span><span style="color:#79B8FF">MAX_LOG_FREQ</span><span style="color:#E1E4E8">), </span><span style="color:#79B8FF">MIN_LOG_FREQ</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">MAX_LOG_FREQ</span><span style="color:#E1E4E8">), </span><span style="color:#79B8FF">0.1</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.osc.</span><span style="color:#B392F0">SetAmp</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">constrain</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">map</span><span style="color:#E1E4E8">(y, windowSize.y, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">MIN_AMP</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">MAX_AMP</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">      , </span><span style="color:#79B8FF">MIN_AMP</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">MAX_AMP</span><span style="color:#E1E4E8">), </span><span style="color:#79B8FF">0.1</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*</span></span>
+<span class="line"><span style="color:#6A737D"> *  An extension of the WaveShape class that does the grunt work of setting up a</span></span>
+<span class="line"><span style="color:#6A737D"> *  SineWave for you.</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  NOTE: All wave types were constructed through extensions but ther rest were </span></span>
+<span class="line"><span style="color:#6A737D"> *  left out as they are similar to the SineWave in construction.</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> SineWave</span><span style="color:#F97583"> extends</span><span style="color:#B392F0"> WaveShape</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  constructor</span><span style="color:#E1E4E8">([</span><span style="color:#FFAB70">x</span><span style="color:#E1E4E8">,</span><span style="color:#FFAB70">y</span><span style="color:#E1E4E8">], </span><span style="color:#FFAB70">size</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#6A737D">    // Call the original ctor</span></span>
+<span class="line"><span style="color:#79B8FF">    super</span><span style="color:#E1E4E8">([x,y], size, </span><span style="color:#9ECBFF">'sine'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.shape </span><span style="color:#F97583">=</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Circle</span><span style="color:#E1E4E8">([x,y], size</span></span>
+<span class="line"><span style="color:#E1E4E8">      , [</span><span style="color:#79B8FF">SINE_COLOR</span><span style="color:#E1E4E8">.r, </span><span style="color:#79B8FF">SINE_COLOR</span><span style="color:#E1E4E8">.g, </span><span style="color:#79B8FF">SINE_COLOR</span><span style="color:#E1E4E8">.b, </span><span style="color:#79B8FF">SINE_COLOR</span><span style="color:#E1E4E8">.a]);</span></span>
+<span class="line"><span style="color:#79B8FF">    this</span><span style="color:#E1E4E8">.collider </span><span style="color:#F97583">=</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> CircleCollider</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.shape);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span>
+<span class="line"></span></code></pre></details></div></div></article></main><footer class="copyright"><p>Manoel McCadden © 2025 - 2026</p></footer><script type="module">var e=document.getElementById(`navBar`),t=document.getElementById(`menuButton`),n=document.querySelector(`nav`),r=document.querySelectorAll(`nav ul li a`);function i(r){e&&t&&(e.classList.toggle(`menu-open`,r),t.setAttribute(`aria-expanded`,String(r)),t.setAttribute(`aria-label`,r?`Close menu`:`Open menu`),document.body.classList.toggle(`menu-open`,r),r&&window.setTimeout(()=>{t.getAttribute(`aria-expanded`)===`true`&&n?.querySelector(`#primary-navigation a`)?.focus()},240))}t&&(t.addEventListener(`click`,()=>{i(t.getAttribute(`aria-expanded`)!==`true`)}),r.forEach(e=>{e.addEventListener(`click`,()=>i(!1))}),document.addEventListener(`click`,e=>{t.getAttribute(`aria-expanded`)===`true`&&e.target instanceof Node&&!n?.contains(e.target)&&i(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t.getAttribute(`aria-expanded`)===`true`&&(i(!1),t.focus())}),window.addEventListener(`resize`,()=>{window.innerWidth>1300&&i(!1)})),n&&window.addEventListener(`scroll`,()=>{n.classList.toggle(`scroll`,window.scrollY>100)},{passive:!0});var a=document.querySelector(`#changingTitle`),o=document.querySelector(`#changingText`),s=o?.querySelector(`span`),c=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(a&&o&&s&&!c){let e=JSON.parse(a.dataset.titles||`[]`),t=JSON.parse(o.dataset.descriptions||`[]`),n=Math.min(e.length,t.length);if(n>0){let r=0;setInterval(()=>{a.style.transform=`translateY(-10px)`,a.style.opacity=`0`,s.style.transform=`translateY(10px)`,s.style.opacity=`0`,setTimeout(()=>{r=(r+1)%n,a.innerText=e[r],s.innerText=t[r],a.style.transform=`translateY(0)`,a.style.opacity=`1`,s.style.transform=`translateY(0)`,s.style.opacity=`1`},500)},2e3)}}</script></body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#231e25"><title>ARMS | Manoel V. McCadden</title><meta name="description" content="A Physically Modeled Acoustic Room Simulation that visualizes and filters audio files based on how rooms attenuate sound with different materials and microphone/speaker settings."><link rel="canonical" href="https://mvmccadden.github.io/ManoelMcCadden/projects/arms.html"><link rel="icon" type="image/x-icon" href="/ManoelMcCadden/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="ARMS | Manoel V. McCadden"><meta property="og:description" content="A Physically Modeled Acoustic Room Simulation that visualizes and filters audio files based on how rooms attenuate sound with different materials and microphone/speaker settings."><meta property="og:url" content="https://mvmccadden.github.io/ManoelMcCadden/projects/arms.html"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/ManoelMcCadden/_astro/BaseLayout.CcDM0a9d.css"></head><body><a class="skip-link" href="#main">Skip to content</a><div id="navBar"><nav aria-label="Primary"><a class="nav-logo" href="/ManoelMcCadden/index.html" aria-label="Manoel V. McCadden home"><img src="/ManoelMcCadden/_astro/logo.DyErNlCt_Z27wq6e.webp" id="logo" alt loading="eager" decoding="async" width="115" height="115"></a><ul id="primary-navigation"><li><a href="/ManoelMcCadden/index.html">Home</a></li><li><a href="/ManoelMcCadden/cs.html">CS and Game Dev Portfolio</a></li><li><a href="/ManoelMcCadden/music.html">Music and Sound Design Portfolio</a></li><li><a href="/ManoelMcCadden/index.html#contact">Contact</a></li></ul><button id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span></button></nav></div><main id="main"><div id="headerNoImg"></div><article class="project-page" id="ARMS"><div class="general"><header class="project-page-header"><h1 class="centerTitle"><span>ARM</span>S</h1><p class="project-summary">A <span><b>Physically Modeled Acoustic Room Simulation</b></span> that visualizes and filters audio files based on how rooms attenuate sound with different materials and microphone/speaker settings.</p><ul class="project-tags" aria-label="Project roles"><li>Audio</li><li>Tools</li><li>Programming</li><li>Graphics</li></ul></header><div class="project-top-row"><div class="project-main-column"><aside class="project-quicklook" aria-label="Project metadata"><div class="project-stats-card"><dl class="project-stats-list"><div><dt>Role</dt><dd>Programmer</dd></div><div><dt>Timeline</dt><dd>Fall 2025</dd></div><div><dt>Status</dt><dd>Source available on GitHub</dd></div><div><dt>Tech</dt><dd>C++, SFML</dd></div></dl></div></aside><div class="project-body"><h2>Key features</h2>
+<ul>
+<li>.wav file I/O for digitally processing samples to simulate them within given rooms</li>
+<li>Physical ray modeled reverberance</li>
+<li>Schroeder (Sabine formula) modeled reverberance</li>
+<li>Built using SFML to visualize rooms and their physically modeled rays</li>
+</ul>
+<h2>Custom scripting system</h2>
+<ul>
+<li>Custom material creation</li>
+<li>Custom room generation</li>
+<li>Customizable microphone settings</li>
+<li>Customizable speaker settings</li>
+</ul>
+</div></div><div class="column2 project-media-panel"><img src="/ManoelMcCadden/_astro/ARMS_Example.Us33hvR8_ssHtC.webp" srcset="/ManoelMcCadden/_astro/ARMS_Example.Us33hvR8_ssHtC.webp 560w, /ManoelMcCadden/_astro/ARMS_Example.Us33hvR8_ZtFkQx.webp 1120w" alt="ARMS acoustic room simulation visualization" sizes="(max-width: 1300px) 90vw, 560px" loading="lazy" decoding="async" width="560" height="315" class="exampleImages"><a href="https://github.com/mvmccadden/ARMS/" class="linkButton">View source on GitHub</a></div></div><div class="codeButtons"><details class="code-disclosure"><summary>ARMS Scene-Based DSP</summary><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\author</span><span style="color:#6A737D"> Manoel McCadden</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\date</span><span style="color:#6A737D">   11-27-25</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\file</span><span style="color:#6A737D">   scene.cpp</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\brief</span></span>
+<span class="line"><span style="color:#6A737D"> *    Implementation filter application ontop given wave files based on a scenes</span></span>
+<span class="line"><span style="color:#6A737D"> *    room and settings</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  Uses a given scene filter to digitally process the given .wav file</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\param</span><span style="color:#FFAB70"> wave</span></span>
+<span class="line"><span style="color:#6A737D"> *    A user given .wav file that will be processed and have the scene's filter</span></span>
+<span class="line"><span style="color:#6A737D"> *    applied to it</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Scene</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">apply_filter_to_wave</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">WaveFile</span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">wave</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">  // If the incoming sampling rate is different than the currently used sampling</span></span>
+<span class="line"><span style="color:#6A737D">  // rate for the scene or the filter is empty, then we must attempt to generate</span></span>
+<span class="line"><span style="color:#6A737D">  // a new filter for the given .wav file</span></span>
+<span class="line"><span style="color:#F97583">  unsigned</span><span style="color:#E1E4E8"> incomingSamplingRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> wave.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8">((filters.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">||</span><span style="color:#E1E4E8"> currentSamplingRate </span><span style="color:#F97583">!=</span><span style="color:#E1E4E8"> incomingSamplingRate)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(filters.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#E1E4E8">      filters.</span><span style="color:#B392F0">clear</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">    currentSamplingRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> incomingSamplingRate;</span></span>
+<span class="line"><span style="color:#B392F0">    generate_scene_filter</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Update the output (even if the room is empty) based on the scenes filter</span></span>
+<span class="line"><span style="color:#B392F0">  CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> output;</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> filters.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#B392F0">    CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> </span><span style="color:#B392F0">input</span><span style="color:#E1E4E8">(wave.</span><span style="color:#B392F0">get_samples</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">    filters[i].</span><span style="color:#B392F0">apply_filter</span><span style="color:#E1E4E8">(input);</span></span>
+<span class="line"><span style="color:#E1E4E8">    output </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> input;</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">  wave.</span><span style="color:#B392F0">get_samples</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> output;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  Generates a new filter based on the scene's room and it's settings</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Scene</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">generate_scene_filter</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">  // Remove all equalizers that may be present within the filter</span></span>
+<span class="line"><span style="color:#E1E4E8">  filters.</span><span style="color:#B392F0">clear</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Resize the filter to match the size of the number of AudioRays</span></span>
+<span class="line"><span style="color:#E1E4E8">  filters.</span><span style="color:#B392F0">resize</span><span style="color:#E1E4E8">(audioRayVec.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Use each audio ray to calculate a delay and set of absorbiton coefficents</span></span>
+<span class="line"><span style="color:#6A737D">  // for each given band to create equalizers based on each given rays path</span></span>
+<span class="line"><span style="color:#F97583">  size_t</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">vector</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">AudioRay</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8">> </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">audioRays : audioRayVec)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> distance </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> scalar </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (relativeScalar.x </span><span style="color:#F97583">></span><span style="color:#E1E4E8"> relativeScalar.y) </span></span>
+<span class="line"><span style="color:#F97583">      ?</span><span style="color:#E1E4E8"> relativeScalar.x </span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> relativeScalar.y;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // NOTE: each pixel is a centimeter in this simulation</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">AudioRay</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8">audioRay : audioRays)</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span></span>
+<span class="line"><span style="color:#E1E4E8">      distance </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> audioRay-></span><span style="color:#B392F0">get_distance</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> scalar;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#F97583">    unsigned</span><span style="color:#E1E4E8"> delay </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> distance </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> 34300.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> currentSamplingRate;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#B392F0"> CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">Vec2</span><span style="color:#E1E4E8">> </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">array </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> audioRays.</span><span style="color:#B392F0">back</span><span style="color:#E1E4E8">()-></span><span style="color:#B392F0">get_amp</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    filters[i] </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Equalizer</span><span style="color:#E1E4E8">(array.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">(), currentSamplingRate, delay);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; j </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> array.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">j)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#6A737D">      // Divide the coefficent by the number of rays to ensure it doesn't get</span></span>
+<span class="line"><span style="color:#6A737D">      // too loud and go outside the bounds of [-1, 1)</span></span>
+<span class="line"><span style="color:#E1E4E8">      filters[i].</span><span style="color:#B392F0">add_coefficent</span><span style="color:#E1E4E8">(array.</span><span style="color:#B392F0">at</span><span style="color:#E1E4E8">(j).x, array.</span><span style="color:#B392F0">at</span><span style="color:#E1E4E8">(j).y </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> audioRays.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">          , </span><span style="color:#F97583">static_cast&#x3C;unsigned></span><span style="color:#E1E4E8">(j));</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    ++</span><span style="color:#E1E4E8">i;</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*! </span></span>
+<span class="line"><span style="color:#6A737D"> *  Applies a filter based on the Sabine forumla and using Schroeder reverb to</span></span>
+<span class="line"><span style="color:#6A737D"> *  generate an estimation of reverberance within the given scene's room.</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">NOTE:</span><span style="color:#6A737D"> This does not account for microphone properties or speaker settings</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Scene</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">apply_t60_to_wave</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">WaveFile</span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">wave</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">  // Update the sampling rate as needed</span></span>
+<span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8">(currentSamplingRate </span><span style="color:#F97583">!=</span><span style="color:#E1E4E8"> wave.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">())</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#E1E4E8">    currentSamplingRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> wave.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Using an audio ray to track absorbtion as it has all the built in</span></span>
+<span class="line"><span style="color:#6A737D">  // functionality needed</span></span>
+<span class="line"><span style="color:#B392F0">  AudioRay</span><span style="color:#B392F0"> absorbtionRay</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">nullptr</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">Barrier</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">get_coefficent</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Barrier</span><span style="color:#E1E4E8">::C_WALL)</span></span>
+<span class="line"><span style="color:#E1E4E8">      , {</span><span style="color:#79B8FF">0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">}, {</span><span style="color:#79B8FF">0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">});</span></span>
+<span class="line"><span style="color:#E1E4E8">  absorbtionRay.</span><span style="color:#B392F0">scale_amp</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> relativeSize.x </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#79B8FF"> 2.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> relativeSize.y);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> area </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> relativeSize.x </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> relativeSize.y;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Object</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8">object : objects)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#B392F0">    Vec2</span><span style="color:#E1E4E8"> size </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> object-></span><span style="color:#B392F0">get_size</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    absorbtionRay.</span><span style="color:#B392F0">scale_and_add_to_amp</span><span style="color:#E1E4E8">(object-></span><span style="color:#B392F0">get_absortion_coefficent</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">        , </span><span style="color:#79B8FF">2.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> size.x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 2.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8">size.y);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // NOTE: Logs the amplitude of the ray which contains all objects absorbtion</span></span>
+<span class="line"><span style="color:#6A737D">  // coefficents combined</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> absorbtionRay.</span><span style="color:#B392F0">get_amp</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#B392F0">    Logger</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Logger</span><span style="color:#E1E4E8">::L_MSG, </span><span style="color:#9ECBFF">"T60 AR"</span><span style="color:#F97583"> +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(i) </span><span style="color:#F97583">+</span><span style="color:#9ECBFF"> ": "</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">        +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(absorbtionRay.</span><span style="color:#B392F0">get_amp</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">at</span><span style="color:#E1E4E8">(i).y));</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // NOTE: Logs the average of all bands</span></span>
+<span class="line"><span style="color:#B392F0">  Logger</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Logger</span><span style="color:#E1E4E8">::L_MSG, </span><span style="color:#9ECBFF">"T60 AMP AVERAGE: "</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(absorbtionRay.</span><span style="color:#B392F0">get_amp_average</span><span style="color:#E1E4E8">()));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#B392F0">Vec2</span><span style="color:#E1E4E8">> </span><span style="color:#B392F0">bands</span><span style="color:#E1E4E8">(absorbtionRay.</span><span style="color:#B392F0">get_amp</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> bands.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">(); </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#6A737D">    /* </span></span>
+<span class="line"><span style="color:#6A737D">     * e^(-6.908)/T60</span></span>
+<span class="line"><span style="color:#6A737D">     * -6.908 is the ln(1000) which represents the drop to -60dB which is</span></span>
+<span class="line"><span style="color:#6A737D">     * 1/1000th the amplitude of the original signal.</span></span>
+<span class="line"><span style="color:#6A737D">     */</span></span>
+<span class="line"><span style="color:#E1E4E8">    bands[i].y </span><span style="color:#F97583">=</span><span style="color:#B392F0"> exp</span><span style="color:#E1E4E8">((</span><span style="color:#F97583">-</span><span style="color:#79B8FF">6.908</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">) </span></span>
+<span class="line"><span style="color:#F97583">        /</span><span style="color:#E1E4E8"> ((</span><span style="color:#79B8FF">0.161</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> area) </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> (bands[i].y)));</span></span>
+<span class="line"><span style="color:#B392F0">    Logger</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Logger</span><span style="color:#E1E4E8">::L_MSG, </span><span style="color:#9ECBFF">"T60 BAND "</span><span style="color:#F97583"> +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(i) </span><span style="color:#F97583">+</span><span style="color:#9ECBFF"> ": "</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">        +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(bands[i].y));</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // NOTE: Each pixel is a centimeter and delay is in ms and uses the </span></span>
+<span class="line"><span style="color:#6A737D">  // larger wall distance to calculate the ms delay</span></span>
+<span class="line"><span style="color:#F97583">  uint16_t</span><span style="color:#E1E4E8"> delayTime </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (relativeSize.x </span><span style="color:#F97583">></span><span style="color:#E1E4E8"> relativeSize.y)</span></span>
+<span class="line"><span style="color:#F97583">    ?</span><span style="color:#E1E4E8"> relativeSize.x </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> 34300.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> wave.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#F97583">    :</span><span style="color:#E1E4E8"> relativeSize.y </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> 34300.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> wave.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> output;</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#F97583"> size_t</span><span style="color:#E1E4E8"> delayCount </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 10</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#6A737D">  // Generate the coprimes for a realistic sound</span></span>
+<span class="line"><span style="color:#B392F0">  CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">uint16_t</span><span style="color:#E1E4E8">> delays </span><span style="color:#F97583">=</span><span style="color:#B392F0"> generate_nearest_coprimes</span><span style="color:#E1E4E8">(delayTime, delayCount);</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> delayCount; </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#F97583">    static_cast&#x3C;void></span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Logger</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">Logger</span><span style="color:#E1E4E8">::L_MSG, </span><span style="color:#9ECBFF">"T60 DelayTime "</span><span style="color:#F97583"> +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(i)</span></span>
+<span class="line"><span style="color:#F97583">          +</span><span style="color:#9ECBFF"> ": "</span><span style="color:#F97583"> +</span><span style="color:#B392F0"> to_string</span><span style="color:#E1E4E8">(delays[i])));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    CArray</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> </span><span style="color:#B392F0">input</span><span style="color:#E1E4E8">(wave.</span><span style="color:#B392F0">get_samples</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // Generate the bands and equalizer</span></span>
+<span class="line"><span style="color:#F97583">    size_t</span><span style="color:#E1E4E8"> bandSize </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> bands.</span><span style="color:#B392F0">size</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">    Equalizer</span><span style="color:#B392F0"> t60EQ</span><span style="color:#E1E4E8">(bandSize, currentSamplingRate, delays[i]);</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">size_t</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; j </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> bandSize; </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">j)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#E1E4E8">      t60EQ.</span><span style="color:#B392F0">add_coefficent</span><span style="color:#E1E4E8">(bands[j].x, bands[j].y </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> delayCount, j);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    t60EQ.</span><span style="color:#B392F0">apply_filter</span><span style="color:#E1E4E8">(input);</span></span>
+<span class="line"><span style="color:#E1E4E8">    output </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> input;</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Overwrite samples from output into wave object</span></span>
+<span class="line"><span style="color:#E1E4E8">  wave.</span><span style="color:#B392F0">get_samples</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> output;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* T60 Explanation Info</span></span>
+<span class="line"><span style="color:#6A737D"> * </span></span>
+<span class="line"><span style="color:#6A737D"> *  Equation:</span></span>
+<span class="line"><span style="color:#6A737D"> *    A(t) = A_0 * e^((-6.908 * t)/T60)</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *    We will use a mix of comb and lowpass filters to create artifical</span></span>
+<span class="line"><span style="color:#6A737D"> *    reverberation. To avoid robotic sounding delay we will use Schroeder</span></span>
+<span class="line"><span style="color:#6A737D"> *    Reverb with 10 (originally 4) parallel delay lines with coprime delay </span></span>
+<span class="line"><span style="color:#6A737D"> *    lengths</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *    T60 is taken from the Sabine formula for RT_60 = (0.161 * V) / A</span></span>
+<span class="line"><span style="color:#6A737D"> *    V = room volume in m^3</span></span>
+<span class="line"><span style="color:#6A737D"> *    A = total absorbtion area in Sabins (the sum of all surface areas</span></span>
+<span class="line"><span style="color:#6A737D"> *      multiplied by their respective absortion coefficients)</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *    We then move this into 2D space by replace V with A2 and A with P</span></span>
+<span class="line"><span style="color:#6A737D"> *    A2 = room area in m^2</span></span>
+<span class="line"><span style="color:#6A737D"> *    P = perimeter of all surfaces multiplied by their respective abosorbtion</span></span>
+<span class="line"><span style="color:#6A737D"> *      coefficients</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"></span></code></pre></details></div></div></article></main><footer class="copyright"><p>Manoel McCadden © 2025 - 2026</p></footer><script type="module">var e=document.getElementById(`navBar`),t=document.getElementById(`menuButton`),n=document.querySelector(`nav`),r=document.querySelectorAll(`nav ul li a`);function i(r){e&&t&&(e.classList.toggle(`menu-open`,r),t.setAttribute(`aria-expanded`,String(r)),t.setAttribute(`aria-label`,r?`Close menu`:`Open menu`),document.body.classList.toggle(`menu-open`,r),r&&window.setTimeout(()=>{t.getAttribute(`aria-expanded`)===`true`&&n?.querySelector(`#primary-navigation a`)?.focus()},240))}t&&(t.addEventListener(`click`,()=>{i(t.getAttribute(`aria-expanded`)!==`true`)}),r.forEach(e=>{e.addEventListener(`click`,()=>i(!1))}),document.addEventListener(`click`,e=>{t.getAttribute(`aria-expanded`)===`true`&&e.target instanceof Node&&!n?.contains(e.target)&&i(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t.getAttribute(`aria-expanded`)===`true`&&(i(!1),t.focus())}),window.addEventListener(`resize`,()=>{window.innerWidth>1300&&i(!1)})),n&&window.addEventListener(`scroll`,()=>{n.classList.toggle(`scroll`,window.scrollY>100)},{passive:!0});var a=document.querySelector(`#changingTitle`),o=document.querySelector(`#changingText`),s=o?.querySelector(`span`),c=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(a&&o&&s&&!c){let e=JSON.parse(a.dataset.titles||`[]`),t=JSON.parse(o.dataset.descriptions||`[]`),n=Math.min(e.length,t.length);if(n>0){let r=0;setInterval(()=>{a.style.transform=`translateY(-10px)`,a.style.opacity=`0`,s.style.transform=`translateY(10px)`,s.style.opacity=`0`,setTimeout(()=>{r=(r+1)%n,a.innerText=e[r],s.innerText=t[r],a.style.transform=`translateY(0)`,a.style.opacity=`1`,s.style.transform=`translateY(0)`,s.style.opacity=`1`},500)},2e3)}}</script></body></html>

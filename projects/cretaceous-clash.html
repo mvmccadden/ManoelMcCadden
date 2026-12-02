@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#231e25"><title>Cretaceous Clash | Manoel V. McCadden</title><meta name="description" content="A 2D robot-and-dinosaur-themed turn-based strategy game built in C/C++ with a custom engine."><link rel="canonical" href="https://mvmccadden.github.io/ManoelMcCadden/projects/cretaceous-clash.html"><link rel="icon" type="image/x-icon" href="/ManoelMcCadden/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="Cretaceous Clash | Manoel V. McCadden"><meta property="og:description" content="A 2D robot-and-dinosaur-themed turn-based strategy game built in C/C++ with a custom engine."><meta property="og:url" content="https://mvmccadden.github.io/ManoelMcCadden/projects/cretaceous-clash.html"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/ManoelMcCadden/_astro/BaseLayout.CcDM0a9d.css"></head><body><a class="skip-link" href="#main">Skip to content</a><div id="navBar"><nav aria-label="Primary"><a class="nav-logo" href="/ManoelMcCadden/index.html" aria-label="Manoel V. McCadden home"><img src="/ManoelMcCadden/_astro/logo.DyErNlCt_Z27wq6e.webp" id="logo" alt loading="eager" decoding="async" width="115" height="115"></a><ul id="primary-navigation"><li><a href="/ManoelMcCadden/index.html">Home</a></li><li><a href="/ManoelMcCadden/cs.html">CS and Game Dev Portfolio</a></li><li><a href="/ManoelMcCadden/music.html">Music and Sound Design Portfolio</a></li><li><a href="/ManoelMcCadden/index.html#contact">Contact</a></li></ul><button id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span></button></nav></div><main id="main"><div id="headerNoImg"></div><article class="project-page" id="CRETACEOUS_CLASH"><div class="general"><header class="project-page-header"><h1 class="centerTitle">Cretaceous<span> Clash</span></h1><p class="project-summary">A 2D robot-and-dinosaur-themed turn-based strategy game built in C/C++ with a custom engine.</p><ul class="project-tags" aria-label="Project roles"><li>Game</li><li>Audio</li><li>Music</li><li>Sound Design</li><li>Engine</li><li>Programming</li><li>Graphics</li></ul></header><div class="project-top-row"><div class="project-main-column"><aside class="project-quicklook" aria-label="Project metadata"><div class="project-stats-card"><dl class="project-stats-list"><div><dt>Role</dt><dd>Audio Programmer</dd></div><div><dt>Timeline</dt><dd>September 2024–April 2025</dd></div><div><dt>Status</dt><dd>In development · Steam release planned Winter 2027</dd></div><div><dt>Tech</dt><dd>C/C++, Custom engine, OpenGL, GLFW, FMOD, JSON for Modern C++</dd></div></dl></div></aside><div class="project-body"><p>Developed between September 2024 and April 2025, Cretaceous Clash has completed its lifecycle as a school assignment. My team and I are currently refining and polishing it for a planned Steam release in Winter 2027.</p>
+<h2>Contributions include</h2>
+<ul>
+<li>A custom OpenGL/GLFW-based graphics system<ul>
+<li>Custom shaders</li>
+<li>Batch rendering</li>
+<li>Depth drawing</li>
+<li>TrueType font support</li>
+<li>2D meshes and textures</li>
+</ul>
+</li>
+<li>A custom FMOD-based audio system (code samples below)<ul>
+<li>Auto-ducking music to bring out SFX</li>
+<li>Seamless fading between themed variations of tracks</li>
+<li>Low-pass filtering when the window loses focus or a menu opens</li>
+<li>Adaptive beat tracking</li>
+</ul>
+</li>
+<li>Designed, recorded, and implemented SFX and music</li>
+<li>Level selection system for replayability</li>
+<li>Used JSON for Modern C++ to serialize all entities, components, and scenes</li>
+<li>Led task management and tracking for the team</li>
+<li>Wrote up a technical specification providing a high-level overview of our engine and its systems</li>
+</ul>
+</div></div><div class="column2 project-media-panel"><iframe src="https://www.youtube.com/embed/Gm1vMGP0NTk" width="560" height="315" title="Cretaceous Clash gameplay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div><div class="codeButtons"><details class="code-disclosure"><summary>FMOD Music Class and Data Struct</summary><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">/////////////////////////////////////////////////////////////////////////////////////////////////////</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">// Game Name: Cretaceous Clash</span></span>
+<span class="line"><span style="color:#6A737D">// Game Team: Dino Nuggies</span></span>
+<span class="line"><span style="color:#6A737D">// Author: Manoel McCadden, Javier Dantin (27)</span></span>
+<span class="line"><span style="color:#6A737D">// Copyright: Copyright © 2025 DigiPen (USA) Corporation</span></span>
+<span class="line"><span style="color:#6A737D">// </span></span>
+<span class="line"><span style="color:#6A737D">// Brief: </span></span>
+<span class="line"><span style="color:#6A737D">//		Handles audio input and output, playing, freeing, and more basic </span></span>
+<span class="line"><span style="color:#6A737D">//		functionality</span></span>
+<span class="line"><span style="color:#6A737D">//		</span></span>
+<span class="line"><span style="color:#6A737D">//		!!! THIS IS A CODE SAMPLE AND NOT THE WHOLE FILE !!!</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">//		This sample shows how MusicData is created and read in for a </span></span>
+<span class="line"><span style="color:#6A737D">//		Music class object.</span></span>
+<span class="line"><span style="color:#6A737D">// </span></span>
+<span class="line"><span style="color:#6A737D">// Sources:</span></span>
+<span class="line"><span style="color:#6A737D">//	- https://www.fmod.com/docs/2.00/api</span></span>
+<span class="line"><span style="color:#6A737D">//  - GAM-150 FMOD WALKTHROUGH by Professor Ellinger</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">///////////////////////////////////////////////////////////////////////////////////////////////////////</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "pch.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "Entity_Music.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "System_Audio.h"</span></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "Stream.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\struct</span><span style="color:#6A737D"> MusicData</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\brief</span></span>
+<span class="line"><span style="color:#6A737D"> *    A container for holding all the music date to ensure that</span></span>
+<span class="line"><span style="color:#6A737D"> *    it is only accessible within the internal music implementation</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">struct</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">public:</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#B392F0"> FMOD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">ChannelGroup</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> musicGroup;</span></span>
+<span class="line"><span style="color:#B392F0">	FMOD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Sound</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> music </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">	FMOD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Sound</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> bSide </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">	float</span><span style="color:#E1E4E8"> bSideVol </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">	bool</span><span style="color:#E1E4E8"> playing;</span></span>
+<span class="line"><span style="color:#F97583">	bool</span><span style="color:#E1E4E8"> looping;</span></span>
+<span class="line"><span style="color:#F97583">	bool</span><span style="color:#E1E4E8"> toggleBSide </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">	bool</span><span style="color:#E1E4E8"> toggleDirection </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#6A737D">	// The beat where the music will loop from</span></span>
+<span class="line"><span style="color:#F97583">	float</span><span style="color:#E1E4E8"> loopingPoint;</span></span>
+<span class="line"><span style="color:#6A737D">	// The bpm of the music</span></span>
+<span class="line"><span style="color:#F97583">	float</span><span style="color:#E1E4E8"> bpm;</span></span>
+<span class="line"><span style="color:#6A737D">	// The beats per seconds</span></span>
+<span class="line"><span style="color:#F97583">	float</span><span style="color:#E1E4E8"> beatInterval;</span></span>
+<span class="line"><span style="color:#6A737D">	// counts the passed beats</span></span>
+<span class="line"><span style="color:#F97583">	unsigned</span><span style="color:#F97583"> long</span><span style="color:#F97583"> long</span><span style="color:#E1E4E8"> beatCounter </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#F97583">u</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#6A737D">	// The sample rate of the music file</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> float</span><span style="color:#E1E4E8"> musicGroupVolume;</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> float</span><span style="color:#E1E4E8"> sideChainLenght;</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> bool</span><span style="color:#E1E4E8"> sideChainBegan;</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> int</span><span style="color:#E1E4E8"> sampleRate;</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> unsigned</span><span style="color:#F97583"> long</span><span style="color:#F97583"> long</span><span style="color:#E1E4E8"> dspClock;</span></span>
+<span class="line"><span style="color:#F97583">	static</span><span style="color:#F97583"> float</span><span style="color:#E1E4E8"> toggleTime;</span></span>
+<span class="line"><span style="color:#B392F0">	FMOD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Channel</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> channel </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">	FMOD</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">Channel</span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> bSideChannel </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">	std</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">string</span><span style="color:#E1E4E8"> name </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> ""</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#B392F0">	std</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">string</span><span style="color:#E1E4E8"> path </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> ""</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">	MusicData</span><span style="color:#E1E4E8">() : </span><span style="color:#B392F0">music</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">nullptr</span><span style="color:#E1E4E8">), </span><span style="color:#B392F0">playing</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">		, </span><span style="color:#B392F0">channel</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">nullptr</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">FMOD</span><span style="color:#E1E4E8">::ChannelGroup</span><span style="color:#F97583">*</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::musicGroup </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> nullptr</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">bool</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::sideChainBegan </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">float</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::sideChainLenght </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">float</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::musicGroupVolume </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 1.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">float</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::toggleTime </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 1.0</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::sampleRate </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">unsigned</span><span style="color:#F97583"> long</span><span style="color:#F97583"> long</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::dspClock </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#F97583">u</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D">	Creates music data for a given instance of the Music class</span></span>
+<span class="line"><span style="color:#6A737D">	</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> _name</span></span>
+<span class="line"><span style="color:#6A737D">		The name of the Music object</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> path</span></span>
+<span class="line"><span style="color:#6A737D">		The file path to the music</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> looping</span></span>
+<span class="line"><span style="color:#6A737D">		Tells us if the music loops or not</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> loopingPoint</span></span>
+<span class="line"><span style="color:#6A737D">		Defines the point that music starts looping from in beats</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> bpm</span></span>
+<span class="line"><span style="color:#6A737D">		The bpm of the music</span></span>
+<span class="line"><span style="color:#F97583">	\param</span><span style="color:#FFAB70"> bSidePath</span></span>
+<span class="line"><span style="color:#6A737D">		The file path to the bSide of the track if it has one</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Music</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">CreateMusicData</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> std</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">string</span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> _name</span></span>
+<span class="line"><span style="color:#E1E4E8">	, </span><span style="color:#F97583">const</span><span style="color:#B392F0"> std</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">string</span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> path</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">const</span><span style="color:#F97583"> bool&#x26;</span><span style="color:#FFAB70"> looping</span></span>
+<span class="line"><span style="color:#E1E4E8">	, </span><span style="color:#F97583">const</span><span style="color:#F97583"> float&#x26;</span><span style="color:#FFAB70"> loopingPoint</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">const</span><span style="color:#F97583"> float&#x26;</span><span style="color:#FFAB70"> bpm</span></span>
+<span class="line"><span style="color:#E1E4E8">	, </span><span style="color:#F97583">const</span><span style="color:#B392F0"> std</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">string</span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">bSidePath</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->name </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> _name;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Ensure the given path is not empty</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (path </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> ""</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#B392F0">		std</span><span style="color:#E1E4E8">::cout </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#9ECBFF"> "CREATED NO MUSIC PATH"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">		return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->looping </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> looping;</span></span>
+<span class="line"><span style="color:#6A737D">	// Convet looping point a second value based on bpm</span></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->loopingPoint </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> loopingPoint </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> bpm </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 60.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->path </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> path;</span></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->bpm </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> bpm;</span></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->beatInterval </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 60.</span><span style="color:#F97583">f</span><span style="color:#F97583"> /</span><span style="color:#E1E4E8"> bpm;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">	musicData->music </span><span style="color:#F97583">=</span><span style="color:#B392F0"> System_Audio</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetMusicByName</span><span style="color:#E1E4E8">(musicData->name);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// If the music has already been created then ignore the</span></span>
+<span class="line"><span style="color:#6A737D">	//	rest of the function and return</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (musicData->music)</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#F97583">		if</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">!</span><span style="color:#E1E4E8">bSidePath.</span><span style="color:#B392F0">empty</span><span style="color:#E1E4E8">())</span></span>
+<span class="line"><span style="color:#E1E4E8">		{</span></span>
+<span class="line"><span style="color:#E1E4E8">			musicData->bSide </span><span style="color:#F97583">=</span><span style="color:#B392F0"> System_Audio</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetMusicByName</span><span style="color:#E1E4E8">(musicData->name </span><span style="color:#F97583">+</span><span style="color:#9ECBFF"> "_B"</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">		}</span></span>
+<span class="line"><span style="color:#F97583">		return</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	//	...</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D">	Reads in data from a given json file and updates the music objects with</span></span>
+<span class="line"><span style="color:#6A737D">	new music data.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Music</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">ReadData</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#B392F0"> json</span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> js</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#B392F0">	CreateMusicData</span><span style="color:#E1E4E8">(js[</span><span style="color:#9ECBFF">"Name"</span><span style="color:#E1E4E8">], js[</span><span style="color:#9ECBFF">"FilePath"</span><span style="color:#E1E4E8">], js[</span><span style="color:#9ECBFF">"IsLooping"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">		, js[</span><span style="color:#9ECBFF">"LoopingPoint"</span><span style="color:#E1E4E8">], js[</span><span style="color:#9ECBFF">"Bpm"</span><span style="color:#E1E4E8">], js[</span><span style="color:#9ECBFF">"BSIDE_FilePath"</span><span style="color:#E1E4E8">]);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span></code></pre></details><details class="code-disclosure"><summary>FMOD LPF and Beat Tracking</summary><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">/////////////////////////////////////////////////////////////////////////////////////////////////////</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">// Game Name: Cretaceous Clash</span></span>
+<span class="line"><span style="color:#6A737D">// Game Team: Dino Nuggies</span></span>
+<span class="line"><span style="color:#6A737D">// Author: Manoel McCadden, Javier Dantin (27)</span></span>
+<span class="line"><span style="color:#6A737D">// Copyright: Copyright © 2025 DigiPen (USA) Corporation</span></span>
+<span class="line"><span style="color:#6A737D">// </span></span>
+<span class="line"><span style="color:#6A737D">// Brief: </span></span>
+<span class="line"><span style="color:#6A737D">//		Handles audio input/output, playing, freeing, and more basic </span></span>
+<span class="line"><span style="color:#6A737D">//		functionality.</span></span>
+<span class="line"><span style="color:#6A737D">//		</span></span>
+<span class="line"><span style="color:#6A737D">//		!!! THIS IS A CODE SAMPLE AND NOT THE WHOLE FILE !!!</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">//		This sample shows how beats are tracked using FMOD for reactive music</span></span>
+<span class="line"><span style="color:#6A737D">//		elements in game and a LPF is applied to music to enhance pausing.</span></span>
+<span class="line"><span style="color:#6A737D">// </span></span>
+<span class="line"><span style="color:#6A737D">// Sources:</span></span>
+<span class="line"><span style="color:#6A737D">//	- https://www.fmod.com/docs/2.00/api</span></span>
+<span class="line"><span style="color:#6A737D">//  - GAM-150 FMOD WALKTHROUGH by Professor Ellinger</span></span>
+<span class="line"><span style="color:#6A737D">//</span></span>
+<span class="line"><span style="color:#6A737D">///////////////////////////////////////////////////////////////////////////////////////////////////////</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#F97583">	\returns</span><span style="color:#6A737D"> an unsigned value dictating what beat we are on in the music</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">unsigned</span><span style="color:#B392F0"> Music</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetBeatTrigger</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6A737D">	// retrived the current clock info</span></span>
+<span class="line"><span style="color:#B392F0">	MusicData</span><span style="color:#E1E4E8">::musicGroup-></span><span style="color:#B392F0">getDSPClock</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">&#x26;</span><span style="color:#B392F0">MusicData</span><span style="color:#E1E4E8">::dspClock, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Gets the current beat and returns it</span></span>
+<span class="line"><span style="color:#F97583">	return</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::dspClock </span><span style="color:#F97583">/</span></span>
+<span class="line"><span style="color:#F97583">		static_cast&#x3C;unsigned></span><span style="color:#E1E4E8">(musicData->beatInterval</span></span>
+<span class="line"><span style="color:#F97583">			*</span><span style="color:#B392F0"> MusicData</span><span style="color:#E1E4E8">::sampleRate);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D">	Toggles the state of the low pass filter on the music channel.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> Music</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">ToggleMusicLowPass</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">const</span><span style="color:#F97583"> bool&#x26;</span><span style="color:#FFAB70"> toggle</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (toggle </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#B392F0">		MusicData</span><span style="color:#E1E4E8">::musicGroup-></span><span style="color:#B392F0">addDSP</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">System_Audio</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetLowPassFilter</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#F97583">	else</span></span>
+<span class="line"><span style="color:#E1E4E8">	{</span></span>
+<span class="line"><span style="color:#B392F0">		MusicData</span><span style="color:#E1E4E8">::musicGroup-></span><span style="color:#B392F0">removeDSP</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">System_Audio</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">GetLowPassFilter</span><span style="color:#E1E4E8">());</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span></code></pre></details></div></div></article></main><footer class="copyright"><p>Manoel McCadden © 2025 - 2026</p></footer><script type="module">var e=document.getElementById(`navBar`),t=document.getElementById(`menuButton`),n=document.querySelector(`nav`),r=document.querySelectorAll(`nav ul li a`);function i(r){e&&t&&(e.classList.toggle(`menu-open`,r),t.setAttribute(`aria-expanded`,String(r)),t.setAttribute(`aria-label`,r?`Close menu`:`Open menu`),document.body.classList.toggle(`menu-open`,r),r&&window.setTimeout(()=>{t.getAttribute(`aria-expanded`)===`true`&&n?.querySelector(`#primary-navigation a`)?.focus()},240))}t&&(t.addEventListener(`click`,()=>{i(t.getAttribute(`aria-expanded`)!==`true`)}),r.forEach(e=>{e.addEventListener(`click`,()=>i(!1))}),document.addEventListener(`click`,e=>{t.getAttribute(`aria-expanded`)===`true`&&e.target instanceof Node&&!n?.contains(e.target)&&i(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t.getAttribute(`aria-expanded`)===`true`&&(i(!1),t.focus())}),window.addEventListener(`resize`,()=>{window.innerWidth>1300&&i(!1)})),n&&window.addEventListener(`scroll`,()=>{n.classList.toggle(`scroll`,window.scrollY>100)},{passive:!0});var a=document.querySelector(`#changingTitle`),o=document.querySelector(`#changingText`),s=o?.querySelector(`span`),c=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(a&&o&&s&&!c){let e=JSON.parse(a.dataset.titles||`[]`),t=JSON.parse(o.dataset.descriptions||`[]`),n=Math.min(e.length,t.length);if(n>0){let r=0;setInterval(()=>{a.style.transform=`translateY(-10px)`,a.style.opacity=`0`,s.style.transform=`translateY(10px)`,s.style.opacity=`0`,setTimeout(()=>{r=(r+1)%n,a.innerText=e[r],s.innerText=t[r],a.style.transform=`translateY(0)`,a.style.opacity=`1`,s.style.transform=`translateY(0)`,s.style.opacity=`1`},500)},2e3)}}</script></body></html>

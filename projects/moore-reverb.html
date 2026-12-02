@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#231e25"><title>JUCE Moore Reverb | Manoel V. McCadden</title><meta name="description" content="A JUCE application for testing, visualizing, and applying Moore Reverb to audio files."><link rel="canonical" href="https://mvmccadden.github.io/ManoelMcCadden/projects/moore-reverb.html"><link rel="icon" type="image/x-icon" href="/ManoelMcCadden/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="JUCE Moore Reverb | Manoel V. McCadden"><meta property="og:description" content="A JUCE application for testing, visualizing, and applying Moore Reverb to audio files."><meta property="og:url" content="https://mvmccadden.github.io/ManoelMcCadden/projects/moore-reverb.html"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/ManoelMcCadden/_astro/BaseLayout.CcDM0a9d.css"></head><body><a class="skip-link" href="#main">Skip to content</a><div id="navBar"><nav aria-label="Primary"><a class="nav-logo" href="/ManoelMcCadden/index.html" aria-label="Manoel V. McCadden home"><img src="/ManoelMcCadden/_astro/logo.DyErNlCt_Z27wq6e.webp" id="logo" alt loading="eager" decoding="async" width="115" height="115"></a><ul id="primary-navigation"><li><a href="/ManoelMcCadden/index.html">Home</a></li><li><a href="/ManoelMcCadden/cs.html">CS and Game Dev Portfolio</a></li><li><a href="/ManoelMcCadden/music.html">Music and Sound Design Portfolio</a></li><li><a href="/ManoelMcCadden/index.html#contact">Contact</a></li></ul><button id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span></button></nav></div><main id="main"><div id="headerNoImg"></div><article class="project-page" id="MOORE_REVERB"><div class="general"><header class="project-page-header"><h1 class="centerTitle"><span>JUCE</span> Moore Reverb</h1><p class="project-summary">A JUCE application for testing, visualizing, and applying Moore Reverb to audio files.</p><ul class="project-tags" aria-label="Project roles"><li>Audio</li><li>Tools</li><li>Programming</li><li>Graphics</li></ul></header><div class="project-top-row"><div class="project-main-column"><aside class="project-quicklook" aria-label="Project metadata"><div class="project-stats-card"><dl class="project-stats-list"><div><dt>Role</dt><dd>Programmer</dd></div><div><dt>Timeline</dt><dd>Spring 2026</dd></div><div><dt>Status</dt><dd>Source available on GitHub</dd></div><div><dt>Tech</dt><dd>C++, JUCE</dd></div></dl></div></aside><div class="project-body"><h2>Key features</h2>
+<ul>
+<li>.wav file I/O</li>
+<li>Moore Reverb DSP</li>
+<li>Impulse response graph</li>
+<li>Real-time parameter control</li>
+</ul>
+</div></div><div class="column2 project-media-panel"><iframe src="https://www.youtube.com/embed/-WL5hCiczxE" width="560" height="315" title="JUCE Moore Reverb demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://github.com/mvmccadden/juce_reverbproject" class="linkButton">View source on GitHub</a></div></div><div class="codeButtons"><details class="code-disclosure"><summary>Moore Reverb Filtering</summary><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\author</span><span style="color:#6A737D"> Manoel McCadden</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\date</span><span style="color:#6A737D">   26-20-03</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\file</span><span style="color:#6A737D">   Reverb.cpp</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\brief</span></span>
+<span class="line"><span style="color:#6A737D"> *    A snippet of my reverb file for my JUCE Moore Reverb application.</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *    Includes Moore Reverb process and All Pass Filtering.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ....</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  Apply an allpass filter to the given audioBuffer that contains samples</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\param</span><span style="color:#FFAB70"> audioBuffer</span><span style="color:#6A737D"> </span></span>
+<span class="line"><span style="color:#6A737D"> *    The sample data that is getting an AllPass filter applied to it</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\param</span><span style="color:#FFAB70"> a</span></span>
+<span class="line"><span style="color:#6A737D"> *    The allpass coefficent passed for the allpass filter</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\param</span><span style="color:#FFAB70"> delay</span></span>
+<span class="line"><span style="color:#6A737D"> *    The comb filter delay</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\returns</span></span>
+<span class="line"><span style="color:#6A737D"> *    The modified sample data with an applied allpass filter</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#B392F0">juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> </span><span style="color:#F97583">&#x26;</span><span style="color:#B392F0">Apply_Allpass</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> </span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70">audioBuffer</span></span>
+<span class="line"><span style="color:#E1E4E8">    , </span><span style="color:#F97583">float</span><span style="color:#FFAB70"> a</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">int</span><span style="color:#FFAB70"> delay</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> prevInput </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> prevOutput </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.</span><span style="color:#F97583">f</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> </span><span style="color:#B392F0">inputBuffer</span><span style="color:#E1E4E8">(audioBuffer);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  int</span><span style="color:#E1E4E8"> numOfChannels </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> audioBuffer.</span><span style="color:#B392F0">getNumChannels</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">  int</span><span style="color:#E1E4E8"> numOfSamples </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> audioBuffer.</span><span style="color:#B392F0">getNumSamples</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> numOfSamples </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> numOfChannels; </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> channel </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">%</span><span style="color:#E1E4E8"> numOfChannels;</span></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> sample </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> numOfChannels;</span></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> prevSample </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> delay;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> input </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> audioBuffer.</span><span style="color:#B392F0">getSample</span><span style="color:#E1E4E8">(channel, sample);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(prevSample </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#E1E4E8">      prevInput </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> inputBuffer.</span><span style="color:#B392F0">getSample</span><span style="color:#E1E4E8">(channel, prevSample);</span></span>
+<span class="line"><span style="color:#E1E4E8">      prevOutput </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> audioBuffer.</span><span style="color:#B392F0">getSample</span><span style="color:#E1E4E8">(channel, prevSample);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> output </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> a </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> (input </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> prevOutput) </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> prevInput;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    audioBuffer.</span><span style="color:#B392F0">setSample</span><span style="color:#E1E4E8">(channel, sample, output);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> audioBuffer;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// ....</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*!</span></span>
+<span class="line"><span style="color:#6A737D"> *  Applies MooreReverb to a given object of WaveData</span></span>
+<span class="line"><span style="color:#6A737D"> *</span></span>
+<span class="line"><span style="color:#6A737D"> *  </span><span style="color:#F97583">\param</span><span style="color:#FFAB70"> waveData</span></span>
+<span class="line"><span style="color:#6A737D"> *    The WaveData object which will have MooreReverb applied, this object will</span></span>
+<span class="line"><span style="color:#6A737D"> *    be updated and changed</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#B392F0">WaveData</span><span style="color:#F97583"> &#x26;</span><span style="color:#B392F0">Apply_MooreReverb_Filter</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">WaveData</span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">waveData</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Setup impulse response data</span></span>
+<span class="line"><span style="color:#B392F0">  juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> outputBuffer </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> waveData.</span><span style="color:#B392F0">get_audio_buffer_copy</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> dryBuffer </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> waveData.</span><span style="color:#B392F0">get_audio_buffer_copy</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Sum the K and allpass buffers</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> K </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 9.</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> publicParams.dryWet;</span></span>
+<span class="line"><span style="color:#E1E4E8">  dryBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Scale_Audio_Buffer</span><span style="color:#E1E4E8">(dryBuffer, K);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Inital delay calculation values</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#F97583"> int</span><span style="color:#E1E4E8"> delayCount </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 6</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  double</span><span style="color:#E1E4E8"> sampleRate </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> waveData.</span><span style="color:#B392F0">get_sampling_rate</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#6A737D">  // For interpolation between 25kHz and 50kHz</span></span>
+<span class="line"><span style="color:#F97583">  double</span><span style="color:#E1E4E8"> gRatio </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (sampleRate </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> 1000.0</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 25.0</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> 25.0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Loop through and create 6 lowpass comb filters that will be summed</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> delayCount; </span><span style="color:#F97583">++</span><span style="color:#E1E4E8">i)</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span></span>
+<span class="line"><span style="color:#B392F0">    juce</span><span style="color:#E1E4E8">::</span><span style="color:#B392F0">AudioBuffer</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">> tempBuffer </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> waveData.</span><span style="color:#B392F0">get_audio_buffer_copy</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> L </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">int</span><span style="color:#E1E4E8">)((publicParams.initalDelay </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#E1E4E8"> publicParams.delayInc[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> publicParams.delaySpread) </span></span>
+<span class="line"><span style="color:#F97583">      *</span><span style="color:#79B8FF"> 0.001</span><span style="color:#F97583">f</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> sampleRate);</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#6A737D">    // Lerp between g50 and g25 to get value relative to current sampling rate</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8">(sampleRate </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 50000.0</span><span style="color:#F97583"> ||</span><span style="color:#E1E4E8"> sampleRate </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> 25000.0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#B392F0">      std</span><span style="color:#E1E4E8">::cout </span></span>
+<span class="line"><span style="color:#F97583">        &#x3C;&#x3C;</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#9ECBFF">        "Sampling rate is outside of valid rates, may cause errors"</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">        &#x3C;&#x3C;</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#B392F0">        std</span><span style="color:#E1E4E8">::endl;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">    </span></span>
+<span class="line"><span style="color:#F97583">    double</span><span style="color:#E1E4E8"> g </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (publicParams.initalg25 </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#E1E4E8"> publicParams.g25Inc[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> publicParams.gSpread)</span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#E1E4E8"> ((publicParams.initalg25 </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> publicParams.gDiff </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#E1E4E8"> publicParams.g50Inc[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> publicParams.gSpread)</span></span>
+<span class="line"><span style="color:#F97583">      -</span><span style="color:#E1E4E8"> (publicParams.initalg25 </span></span>
+<span class="line"><span style="color:#F97583">      +</span><span style="color:#E1E4E8"> publicParams.g25Inc[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> publicParams.gSpread))</span></span>
+<span class="line"><span style="color:#F97583">      *</span><span style="color:#E1E4E8"> gRatio;</span></span>
+<span class="line"><span style="color:#F97583">    float</span><span style="color:#E1E4E8"> R </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">float</span><span style="color:#E1E4E8">)((</span><span style="color:#79B8FF">1.0</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8"> g) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 0.83</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    // Just some logging :)</span></span>
+<span class="line"><span style="color:#B392F0">    std</span><span style="color:#E1E4E8">::cout </span></span>
+<span class="line"><span style="color:#F97583">      &#x3C;&#x3C;</span><span style="color:#9ECBFF"> "Gain: "</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#E1E4E8"> g </span></span>
+<span class="line"><span style="color:#F97583">      &#x3C;&#x3C;</span><span style="color:#9ECBFF"> ", R: "</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#E1E4E8"> R </span></span>
+<span class="line"><span style="color:#F97583">      &#x3C;&#x3C;</span><span style="color:#9ECBFF"> ", Delay: "</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#E1E4E8"> L </span></span>
+<span class="line"><span style="color:#F97583">      &#x3C;&#x3C;</span><span style="color:#B392F0"> std</span><span style="color:#E1E4E8">::endl;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">    tempBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Apply_LowpassComb</span><span style="color:#E1E4E8">(tempBuffer, L, g, R);</span></span>
+<span class="line"><span style="color:#E1E4E8">    tempBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Scale_Audio_Buffer</span><span style="color:#E1E4E8">(tempBuffer, </span><span style="color:#79B8FF">1.0</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8"> publicParams.dryWet);</span></span>
+<span class="line"><span style="color:#E1E4E8">    outputBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Sum_Audio_Buffers</span><span style="color:#E1E4E8">(outputBuffer, tempBuffer);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Apply the allpass to the summed lowpass-comb filters</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> a </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> publicParams.allpassCoefficent;</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> m </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> publicParams.allpassDelay;</span></span>
+<span class="line"><span style="color:#E1E4E8">  outputBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Apply_Allpass</span><span style="color:#E1E4E8">(outputBuffer, a, m);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Sum dry and wet buffer</span></span>
+<span class="line"><span style="color:#E1E4E8">  outputBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Sum_Audio_Buffers</span><span style="color:#E1E4E8">(outputBuffer, dryBuffer);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Normalize the output to -1.5dB</span></span>
+<span class="line"><span style="color:#F97583">  float</span><span style="color:#E1E4E8"> dB </span><span style="color:#F97583">=</span><span style="color:#F97583"> -</span><span style="color:#79B8FF">1.5</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">  outputBuffer </span><span style="color:#F97583">=</span><span style="color:#B392F0"> Normalize_Audio_Buffer</span><span style="color:#E1E4E8">(outputBuffer, dB);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">  // Apply new buffer to waveData</span></span>
+<span class="line"><span style="color:#E1E4E8">  waveData.</span><span style="color:#B392F0">get_audio_buffer</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> outputBuffer;</span></span>
+<span class="line"><span style="color:#B392F0">  std</span><span style="color:#E1E4E8">::cout </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#9ECBFF"> "Applied Reverb"</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#B392F0"> std</span><span style="color:#E1E4E8">::endl;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> waveData;</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+<span class="line"></span></code></pre></details></div></div></article></main><footer class="copyright"><p>Manoel McCadden © 2025 - 2026</p></footer><script type="module">var e=document.getElementById(`navBar`),t=document.getElementById(`menuButton`),n=document.querySelector(`nav`),r=document.querySelectorAll(`nav ul li a`);function i(r){e&&t&&(e.classList.toggle(`menu-open`,r),t.setAttribute(`aria-expanded`,String(r)),t.setAttribute(`aria-label`,r?`Close menu`:`Open menu`),document.body.classList.toggle(`menu-open`,r),r&&window.setTimeout(()=>{t.getAttribute(`aria-expanded`)===`true`&&n?.querySelector(`#primary-navigation a`)?.focus()},240))}t&&(t.addEventListener(`click`,()=>{i(t.getAttribute(`aria-expanded`)!==`true`)}),r.forEach(e=>{e.addEventListener(`click`,()=>i(!1))}),document.addEventListener(`click`,e=>{t.getAttribute(`aria-expanded`)===`true`&&e.target instanceof Node&&!n?.contains(e.target)&&i(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t.getAttribute(`aria-expanded`)===`true`&&(i(!1),t.focus())}),window.addEventListener(`resize`,()=>{window.innerWidth>1300&&i(!1)})),n&&window.addEventListener(`scroll`,()=>{n.classList.toggle(`scroll`,window.scrollY>100)},{passive:!0});var a=document.querySelector(`#changingTitle`),o=document.querySelector(`#changingText`),s=o?.querySelector(`span`),c=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(a&&o&&s&&!c){let e=JSON.parse(a.dataset.titles||`[]`),t=JSON.parse(o.dataset.descriptions||`[]`),n=Math.min(e.length,t.length);if(n>0){let r=0;setInterval(()=>{a.style.transform=`translateY(-10px)`,a.style.opacity=`0`,s.style.transform=`translateY(10px)`,s.style.opacity=`0`,setTimeout(()=>{r=(r+1)%n,a.innerText=e[r],s.innerText=t[r],a.style.transform=`translateY(0)`,a.style.opacity=`1`,s.style.transform=`translateY(0)`,s.style.opacity=`1`},500)},2e3)}}</script></body></html>
