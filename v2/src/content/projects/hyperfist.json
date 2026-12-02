@@ -6,8 +6,8 @@
   "category": "cs",
   "featured": true,
   "order": 1,
-  "summary": "A fast-paced first-person melee combat game where I work as the <span><b>Technical Sound Designer</b></span>.",
-  "body": "Hyperfist is a fast-paced first-person melee combat game all about delivering the most radical punch ever. After the deed to planet Earth was acquired by the robotic Khi Corporation in order to terraform the whole world into a huge planetary parking lot, you, Earth's local punk, decide to fight back against the capitalist corpo robots, so that you can punch them in their stupid robot faces.\n\nAs the <span><b>Technical Sound Designer</b></span> on Hyperfist, I work on audio implementation, real-time interactive system development, audio feedback systems, and gameplay programming support.\n\n## Contributions include\n- Beat-based hitstop synchronization\n- Rhythmic environmental behaviors\n- Per-level dynamic ambience system\n- Environmental triggers for player-induced sounds\n- Custom time-dilation system for enhanced player experience\n- Cinematic sound design for cutscenes",
+  "summary": "A fast-paced first-person melee combat game where I worked as the <span><b>Technical Sound Designer</b></span>.",
+  "body": "Hyperfist is a fast-paced first-person melee combat game all about delivering the most radical punch ever. After the deed to planet Earth was acquired by the robotic Khi Corporation in order to terraform the whole world into a huge planetary parking lot, you, Earth's local punk, decide to fight back against the capitalist corpo robots, so that you can punch them in their stupid robot faces.\n\nAs the <span><b>Technical Sound Designer</b></span> on Hyperfist, I worked on audio implementation, real-time interactive system development, audio feedback systems, and gameplay programming support.\n\n## Contributions included\n- Beat-based hitstop synchronization\n- Rhythmic environmental behaviors\n- Per-level dynamic ambience system\n- Environmental triggers for player-induced sounds\n- Custom time-dilation system for enhanced player experience\n- Cinematic sound design for cutscenes",
   "role": "Technical Sound Designer",
   "team": "Chirality",
   "timeline": "Fall 2024–Summer 2026",
@@ -17,9 +17,9 @@
     "Wwise"
   ],
   "media": {
-    "type": "iframe",
-    "src": "https://drive.google.com/file/d/1PHKFr82dAOfwwTgvAhDKl1mSONgCKyJC/preview",
-    "title": "Hyperfist demo"
+    "type": "youtube",
+    "src": "m-P1E2uCtbM",
+    "title": "Hyperfist trailer"
   },
   "links": [
     {
@@ -33,5 +33,6 @@
     "Audio",
     "Sound Design",
     "Programming"
-  ]
+  ],
+  "cover": "cover-hyperfist.jpg"
 }

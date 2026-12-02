@@ -3,51 +3,52 @@
     {
       "title": "Core Strengths:",
       "details": [
-        "C/C++ audio programming, real-time DSP, and game audio integration",
+        "C/C++ audio programming, real-time DSP, GPU-accelerated systems, and game audio integration",
         "Custom engine and tool development; music and sound design"
       ]
     },
     {
       "title": "Programming Languages:",
       "details": [
-        "C/C++, Python",
-        "[Familiar with: Assembly, GLSL, R, C#, Java, Lua]"
+        "C/C++, Python, JavaScript",
+        "[Familiar with: Assembly, GLSL, R, C#, Java, MATLAB]"
       ]
     },
     {
-      "title": "Game Audio & Middleware:",
+      "title": "Game & Audio Software:",
       "details": [
-        "Wwise, FMOD, Unreal Engine 5, Real-Time Interactive Sound Synthesis, DSP, Computational Acoustics"
+        "Wwise, FMOD, Unreal Engine 5, C++ Custom Engine, Art & Audio Pipeline Development"
       ]
     },
     {
       "title": "CS Topics:",
       "details": [
-        "Memory Management, Multithreading, Data Structures, Algorithms, Operating Systems, Computer Architecture"
+        "DSP, Real-Time Sound Synthesis, Acoustics, Embedded Systems, Data Structures & Algorithms, Operating Systems, Computer Architecture"
       ]
     },
     {
-      "title": "Graphics & Systems:",
+      "title": "Libraries & APIs:",
       "details": [
-        "OpenGL, GLFW, GLM, Dear ImGui, Custom C++ Engine Development, Art & Audio Pipeline Development"
+        "CUDA, OpenGL, GLFW, GLM, JUCE, Dear ImGui, JSON for Modern C++",
+        "[Familiar with: Vulkan]"
       ]
     },
     {
       "title": "Development Tools:",
       "details": [
-        "Perforce, Git, Doxygen, Make, Visual Studio, Neovim"
+        "Perforce (P4V), Git, Doxygen, Make, CMake, Visual Studio, Neovim"
       ]
     },
     {
       "title": "Development Practices:",
       "details": [
-        "Code reviews, unit testing, debugging, profiling, code documentation, technical writing"
+        "Agile development, unit testing, profiling, technical writing, code reviews"
       ]
     },
     {
       "title": "Audio Engineering:",
       "details": [
-        "Mixing, vocal and instrument recording, live event and studio setup/teardown, FL Studio, Ableton Live, Reaper"
+        "Reaper, mixing, vocal and instrument recording, live event and studio setup and teardown, FL Studio, Ableton Live"
       ]
     }
   ]

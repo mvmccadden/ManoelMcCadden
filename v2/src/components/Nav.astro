@@ -3,15 +3,13 @@ import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { withBase } from '../lib/url';
 import logo from '../assets/images/logo.png';
-import menuIcon from '../assets/images/menu.png';
-import closeIcon from '../assets/images/close.png';
 
 const site = await getEntry('site', 'site');
 if (!site) throw new Error('Missing site content');
 ---
 <div id="navBar">
   <nav aria-label="Primary">
-    <a href={withBase('index.html')} aria-label={`${site.data.name} home`}>
+    <a class="nav-logo" href={withBase('index.html')} aria-label={`${site.data.name} home`}>
       <Image id="logo" src={logo} alt="" width={115} height={115} loading="eager" />
     </a>
     <ul id="primary-navigation">
@@ -22,12 +20,11 @@ if (!site) throw new Error('Missing site content');
     <button
       id="menuButton"
       type="button"
-      aria-label="Toggle navigation"
+      aria-label="Open menu"
       aria-expanded="false"
       aria-controls="primary-navigation"
     >
-      <Image class="menu-open" src={menuIcon} alt="" width={75} height={75} loading="eager" />
-      <Image class="menu-close" src={closeIcon} alt="" width={75} height={75} loading="eager" />
+      <span class="menu-icon" aria-hidden="true"></span>
     </button>
   </nav>
 </div>

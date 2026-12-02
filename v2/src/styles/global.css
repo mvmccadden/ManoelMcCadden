@@ -4,6 +4,18 @@ COLORS
     GOLD:   #e1bb59
 */
 
+:root
+{
+    --panel-bg:
+        radial-gradient(circle at 18% 0%, rgba(225, 187, 89, 0.045) 0%, transparent 42%),
+        radial-gradient(circle at 82% 100%, rgba(164, 56, 193, 0.035) 0%, transparent 45%),
+        linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    --panel-bg-light:
+        radial-gradient(circle at 18% 0%, rgba(225, 187, 89, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 82% 100%, rgba(164, 56, 193, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, #3a3144 0%, #241e2a 100%);
+}
+
 /*
     Sets the defailt values for the website
 */
@@ -20,10 +32,29 @@ COLORS
 */
 body
 {
-    background: #231e25;
+    background-color: #231e25;
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(164, 56, 193, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 0%, rgba(225, 187, 89, 0.12), transparent 40%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     color: #fff;
     min-height: 100vh;
     overflow-x: hidden;
+}
+body.menu-open
+{
+    overflow: hidden;
+}
+body.menu-open::before
+{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(17, 14, 20, 0.68);
+    backdrop-filter: blur(4px);
 }
 
 img
@@ -69,16 +100,54 @@ summary:focus-visible
 */
 #header
 {
-    width: 100vw;
-    min-height: 100vh;
-    background-image: var(--hero-desktop);
-    background-size: cover;
-    background-position: center;
+    width: 100%;
+    padding: 160px 0 60px;
+}
+.hero-bubble
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 56px);
+    border: 1px solid #4b3f54;
+    border-radius: 28px;
+    background: var(--panel-bg);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.hero-photo
+{
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid #4b3f54;
+    border-radius: 20px;
+    background: #1b1720;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+.hero-photo img
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-photo::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 55%, rgba(27, 23, 32, 0.4) 100%);
 }
 #headerNoImg
 {
-    width: 100vw;
-    height: 20vh;
+    width: 100%;
+    height: clamp(120px, 20vh, 220px);
 }
 
 /* Handles the changing text transition styling */
@@ -114,9 +183,17 @@ nav
 /*
     The logo in the top right
 */
+.nav-logo
+{
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
 #logo
 {
-    width: 115px;
+    display: block;
+    width: auto;
+    height: 100%;
 }
 /*
     Disable menu button for non mobile or small screens
@@ -124,26 +201,60 @@ nav
 #menuButton
 {
     display: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
     padding: 0;
-    border: 0;
+    border: 1px solid #4b3f54;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    cursor: pointer;
+}
+.menu-icon
+{
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: background 0.2s;
+}
+.menu-icon::before,
+.menu-icon::after
+{
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, top 0.25s ease;
+}
+.menu-icon::before
+{
+    top: -7px;
+}
+.menu-icon::after
+{
+    top: 7px;
+}
+#menuButton[aria-expanded="true"] .menu-icon
+{
     background: transparent;
 }
-#menuButton img
+#menuButton[aria-expanded="true"] .menu-icon::before
 {
-    display: block;
-    width: 75px;
+    top: 0;
+    transform: rotate(45deg);
 }
-#menuButton .menu-close
+#menuButton[aria-expanded="true"] .menu-icon::after
 {
-    display: none;
-}
-#menuButton[aria-expanded="true"] .menu-open
-{
-    display: none;
-}
-#menuButton[aria-expanded="true"] .menu-close
-{
-    display: block;
+    top: 0;
+    transform: rotate(-45deg);
 }
 /*
     The nav selections as a whole group
@@ -200,13 +311,14 @@ nav ul li a:hover::after
 */
 .header-text
 {
-    padding-top: 30vh;
+    padding: 0;
     font-size: 40px;
 }
 .header-text h1
 {
-    margin-top: 5%;
-    font-size: 60px;
+    margin: 0 0 1.25rem;
+    font-size: clamp(44px, 5vw, 60px);
+    line-height: 1.05;
 }
 .hero-name
 {
@@ -214,7 +326,7 @@ nav ul li a:hover::after
 }
 .hero-role
 {
-    font-size: 60px;
+    font-size: clamp(36px, 4.4vw, 60px);
     font-weight: 600;
     line-height: 1.2;
 }
@@ -227,6 +339,8 @@ nav ul li a:hover::after
 
 .general
 {
+    max-width: 1800px;
+    margin: 0 auto;
     padding: 0 6%;
 }
 .general span
@@ -316,7 +430,7 @@ nav ul li a:hover::after
     padding: 28px;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -438,7 +552,7 @@ nav ul li a:hover::after
     padding: 20px 5%;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -530,7 +644,7 @@ nav ul li a:hover::after
     padding: 8px;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -575,8 +689,10 @@ nav ul li a:hover::after
 .mainContact p,
 .mainContact a
 {
+    min-width: 0;
     color: #ffffff;
     text-decoration: none;
+    overflow-wrap: anywhere;
     transition: color 0.25s;
 }
 .mainContact a:hover
@@ -829,59 +945,71 @@ iframe,
 */
 @media (max-width: 1300px) 
 {
-    #header
-    {
-        background-image: var(--hero-portrait);
-    }
-    /* Turn on the text in the nav bar */
-    .enableNav nav ul li a
-    {
-        display: block;
-    }
-    /* Hover effects for navbar */
-    .enableNavBk nav
-    {
-        align-content: flex-start;
-        border: 1px solid #e1bb59;
-        height: 100%;
-        z-index: 100; 
-    }
-    /* turn off display for logo and menu */
-    .disableDisplay
-    {
-        display: none;
-    }
-    /* Enable menu button on smaller screens */
+    /* Enable the menu button on tablet and mobile */
     #menuButton
     {
-        display: block;
-        cursor: pointer;
-        position: absolute;
-        top: 20px;
-        right: 5%;
+        display: inline-flex;
     }
-    /* adjust the nav bar into a column flex */
     nav
     {
-        display: flex;
-        background: #322936;
-        height: 115px;
-        transition: 0.1s;
+        height: 92px;
+        padding: 0 5% 0 0;
+        background: rgba(50, 41, 54, 0.98);
+        backdrop-filter: blur(8px);
+        transition: background 0.25s ease, box-shadow 0.25s ease;
     }
+    /* Dropdown panel below the fixed nav */
     nav ul
     {
+        position: absolute;
+        top: 92px;
+        left: 0;
+        right: 0;
+        display: flex;
         flex-direction: column;
-        width: 100%;
+        width: auto;
+        max-height: calc(100dvh - 92px);
+        padding: 10px 5% 24px;
+        overflow-y: auto;
+        background: rgba(35, 30, 37, 0.98);
+        border-bottom: 1px solid #4b3f54;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    }
+    #navBar.menu-open nav ul
+    {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
     }
     nav ul li
     {
-      margin: 5%;
+        display: block;
+        margin: 0;
     }
     nav ul li a
     {
-        display: none;
-        font-size: 40px;
+        display: block;
+        padding: 16px 4px;
+        font-size: clamp(1.35rem, 5vw, 2rem);
         color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    nav ul li:last-child a
+    {
+        border-bottom: 0;
+    }
+    nav ul li a::after
+    {
+        display: none;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus-visible
+    {
+        color: #e1bb59;
     }
 
     /* hand ing everything into a single row */
@@ -951,6 +1079,29 @@ iframe,
     }
 }
 
+@media (max-width: 950px)
+{
+    #header
+    {
+        padding-top: 140px;
+    }
+    .hero-bubble
+    {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-photo
+    {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+    .hero-role
+    {
+        display: inline-block;
+    }
+}
+
 @media (max-width: 600px)
 {
     #contact
@@ -961,6 +1112,31 @@ iframe,
     .hero-role
     {
         font-size: 50px;
+    }
+    .mainContact p
+    {
+        font-size: 16px;
+    }
+}
+
+/* Large-screen / TV readability */
+@media (min-width: 1800px)
+{
+    .channel-title
+    {
+        font-size: 1.45rem;
+    }
+    .channel-summary
+    {
+        font-size: 1rem;
+    }
+    .tile-tags li
+    {
+        font-size: 0.7rem;
+    }
+    .project-main-column .project-body
+    {
+        font-size: 20px;
     }
 }
 
@@ -1035,9 +1211,7 @@ iframe,
     padding: 20px;
     border: 1px solid #4b3f54;
     border-radius: 26px;
-    background:
-        radial-gradient(circle at 50% 0%, #3a2f45 0%, #1b1720 62%),
-        #1b1720;
+    background: var(--panel-bg);
     box-shadow:
         inset 0 0 50px rgba(0, 0, 0, 0.55),
         0 24px 60px rgba(0, 0, 0, 0.35);
@@ -1053,7 +1227,7 @@ iframe,
     text-decoration: none;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg-light);
     box-shadow:
         0 12px 26px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -1111,6 +1285,10 @@ iframe,
 }
 .channel-screen.channel-screen-empty::after
 {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background: repeating-linear-gradient(
         0deg,
         rgba(0, 0, 0, 0.38) 0,
@@ -1118,7 +1296,8 @@ iframe,
         transparent 2px,
         transparent 5px
     );
-    animation-name: channel-scanlines-empty;
+    mix-blend-mode: multiply;
+    animation: channel-scanlines-empty 4s linear infinite;
 }
 @keyframes channel-scanlines-empty
 {
@@ -1182,33 +1361,6 @@ iframe,
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-.channel-screen::after
-{
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.08) 0,
-        rgba(0, 0, 0, 0.08) 1px,
-        transparent 1px,
-        transparent 3px
-    );
-    mix-blend-mode: multiply;
-    animation: channel-scanlines 4s linear infinite;
-}
-@keyframes channel-scanlines
-{
-    from
-    {
-        background-position: 0 0;
-    }
-    to
-    {
-        background-position: 0 6px;
-    }
 }
 .tile-tags
 {
@@ -1393,7 +1545,7 @@ iframe,
     padding: 18px;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1403,7 +1555,7 @@ iframe,
     padding: 16px;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1454,7 +1606,7 @@ iframe,
     font-size: 18px;
     border: 1px solid #4b3f54;
     border-radius: 18px;
-    background: linear-gradient(180deg, #2f2736 0%, #1b1720 100%);
+    background: var(--panel-bg);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);

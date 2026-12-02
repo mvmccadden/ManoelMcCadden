@@ -1,18 +1,22 @@
 const navBar = document.getElementById('navBar');
 const menuButton = document.getElementById('menuButton');
-const logo = document.getElementById('logo');
 const nav = document.querySelector('nav');
+const navLinks = document.querySelectorAll('nav ul li a');
 
 function setMenu(open) {
   if (!navBar || !menuButton) return;
 
-  navBar.classList.toggle('enableNavBk', open);
-  navBar.classList.toggle('enableNav', open);
+  navBar.classList.toggle('menu-open', open);
   menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   document.body.classList.toggle('menu-open', open);
 
-  if (logo) {
-    logo.classList.toggle('disableDisplay', open);
+  if (open) {
+    window.setTimeout(() => {
+      if (menuButton.getAttribute('aria-expanded') === 'true') {
+        nav?.querySelector('#primary-navigation a')?.focus();
+      }
+    }, 240);
   }
 }
 
@@ -21,8 +25,15 @@ if (menuButton) {
     setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
   });
 
-  document.querySelectorAll('nav ul li a').forEach((link) => {
+  navLinks.forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+    if (event.target instanceof Node && !nav?.contains(event.target)) {
+      setMenu(false);
+    }
   });
 
   document.addEventListener('keydown', (event) => {

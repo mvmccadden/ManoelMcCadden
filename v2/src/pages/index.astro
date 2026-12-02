@@ -1,13 +1,12 @@
 ---
-import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contact from '../components/Contact.astro';
 import FeaturedProjects from '../components/FeaturedProjects.astro';
 import SkillsList from '../components/SkillsList.astro';
 import { markdownInline } from '../lib/markdown';
-import background from '../assets/images/background.jpg';
-import backgroundPortrait from '../assets/images/background_portrait.jpg';
+import background from '../assets/images/background-sax.png';
 
 const site = await getEntry('site', 'site');
 const home = await getEntry('home', 'home');
@@ -21,40 +20,35 @@ const featured = (await getCollection('projects', ({ data }) => data.featured)).
   (a, b) => a.data.order - b.data.order
 );
 
-const heroDesktop = await getImage({
-  src: background,
-  width: 1920,
-  format: 'webp',
-  quality: 82,
-});
-
-const heroPortrait = await getImage({
-  src: backgroundPortrait,
-  width: 1100,
-  format: 'webp',
-  quality: 82,
-});
-
 const aboutHtml = home.data.about.paragraphs.map(markdownInline).join('<br /><br />');
 ---
 <BaseLayout title={site.data.title} description={site.data.description}>
-  <header
-    id="header"
-    style={`--hero-desktop: url(${heroDesktop.src}); --hero-portrait: url(${heroPortrait.src});`}
-  >
+  <header id="header">
     <div class="general">
-      <div class="header-text">
-        <h1>
-          {home.data.hero.greeting}<br />
-          <span class="hero-name">{home.data.hero.name}</span>
-        </h1>
-        <div class="hero-role">
-          <div id="changingTitle" data-titles={JSON.stringify(home.data.hero.titles)}>
-            {home.data.hero.titles[0]}
+      <div class="hero-bubble">
+        <div class="header-text">
+          <h1>
+            {home.data.hero.greeting}<br />
+            <span class="hero-name">{home.data.hero.name}</span>
+          </h1>
+          <div class="hero-role">
+            <div id="changingTitle" data-titles={JSON.stringify(home.data.hero.titles)}>
+              {home.data.hero.titles[0]}
+            </div>
+            <div id="changingText" data-descriptions={JSON.stringify(home.data.hero.descriptions)}>
+              <span>{home.data.hero.descriptions[0]}</span>
+            </div>
           </div>
-          <div id="changingText" data-descriptions={JSON.stringify(home.data.hero.descriptions)}>
-            <span>{home.data.hero.descriptions[0]}</span>
-          </div>
+        </div>
+        <div class="hero-photo">
+          <Image
+            src={background}
+            alt="Manoel playing baritone sax"
+            width={1024}
+            height={768}
+            widths={[480, 768, 1024]}
+            sizes="(max-width: 950px) 90vw, 40vw"
+          />
         </div>
       </div>
     </div>
